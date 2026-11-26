@@ -16,7 +16,7 @@ fi
 
 # 2. Stockfish (downloaded once from the official GitHub releases)
 # The engine binary: the largest file named stockfish* without a file extension inside stockfish/
-find_sf(){ find stockfish -maxdepth 4 -type f -name 'stockfish*' ! -name '*.*' -printf '%s %p\n' 2>/dev/null | sort -rn | head -n1 | cut -d' ' -f2-; }
+find_sf(){ [ -d stockfish ] || return 0; find stockfish -maxdepth 4 -type f -name 'stockfish*' ! -name '*.*' -printf '%s %p\n' 2>/dev/null | sort -rn | head -n1 | cut -d' ' -f2-; }
 SF="${STOCKFISH_PATH:-$(find_sf)}"
 if [ -z "$SF" ]; then
   echo "Downloading the latest Stockfish…"
@@ -47,7 +47,7 @@ SFV="$("$SF" <<< "quit" 2>/dev/null || true)"
 echo "Engine: ${SFV%%$'\n'*}"
 
 # 3. Website (in the background while the analysis runs)
-python3 -m http.server "$PORT" >/dev/null 2>&1 &
+python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 &
 SERVER=$!
 sleep 1
 if kill -0 "$SERVER" 2>/dev/null; then
