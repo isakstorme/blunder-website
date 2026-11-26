@@ -21,7 +21,7 @@ server/analyze.mjs            OPTION 2, server: the analysis run (Node.js + nati
 server/core.mjs               all the chess rules: reading games, what counts as a blunder, transmission-error flags
 server/uci.mjs                talks to the Stockfish program
 run.sh                        one command to set up, analyse and serve Option 2 on your own computer
-deploy/update.yml             GitHub workflow: runs the analysis every 2 hours and saves the results
+.github/workflows/update.yml   GitHub workflow: runs the analysis every 2 hours and saves the results
 data/latest.json              today's results (written by the script)
 data/days/<date>.json         one archive file per day
 data/state/<date>.json        progress, so each run only analyses newly finished games
@@ -52,8 +52,6 @@ The first time, `run.sh` installs `chess.js` and downloads the latest official S
 
 ## Hosting it free on GitHub
 
-0. Move the workflow file into place (it ships in `deploy/`):
-   `mkdir -p .github/workflows && git mv deploy/update.yml .github/workflows/update.yml` (or a plain `mv` if it isn't committed yet)
 1. Push this folder to a GitHub repository.
 2. **Settings → Pages:** "Deploy from a branch", branch `main`, folder `/ (root)`. The site appears at `https://<you>.github.io/<repo>/`.
 3. **Settings → Actions → General → Workflow permissions:** choose "Read and write permissions", so the workflow can save results.
