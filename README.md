@@ -2,80 +2,137 @@
 
 Today's worst blunders by GMs, IMs, WGMs and WIMs in finished classical games broadcast on Lichess.
 
-There are two ways to run it:
+## Quick start
+
+There are two versions. Pick one.
+
+**Option 1: Standalone** (nothing to install)
+
+```bash
+bash standalone/start.sh
+```
+
+Then open http://localhost:8001. The analysis runs in your browser and results appear as games are analysed.
+
+**Option 2: Server + client** (stronger analysis, can be hosted as a website)
+
+```bash
+bash install.sh      # once: installs chess.js and downloads Stockfish
+bash run.sh          # serves the site, analyses today's games now and then every 5 hours
+```
+
+Then open http://localhost:8000. Blunders appear as games are analysed (the page updates every minute; a run takes at most 45 minutes, `MAX_MINUTES=10 bash run.sh` for a quicker first try).
+
+Stop either one with **Ctrl+C**. Both only serve on your own computer: nobody else on your network or the internet can open them.
+
+## Which option should I use?
 
 | | Option 1: Standalone | Option 2: Server + client |
 |---|---|---|
-| Where the analysis runs | In your own browser (Stockfish compiled to WebAssembly) | On a server or your computer (native Stockfish, much stronger) |
-| What you need | A browser and Python 3 | Node.js 18+ and Python 3 locally, or a GitHub repository / VPS |
-| Start it | `bash standalone/start.sh` | `bash run.sh` locally, or host it (see below) |
-| Good for | Using it yourself, no setup | A public website that loads instantly for every visitor |
-| Extras | Can look back up to 6 days | Archive of every day in `data/days/` |
+| Where the analysis runs | In your browser (Stockfish in WebAssembly) | On your computer or a server (native Stockfish, much stronger) |
+| What you need | A browser, Python 3, an internet connection | Node.js 18+, npm, Python 3, curl, tar |
+| Install step | None | `bash install.sh` |
+| Results appear | Live, one by one, while the tab is open | When a run finishes; the page then loads instantly |
+| When it analyses | When you open it; an earlier day only when you click it | Every 5 hours, by itself |
+| Past days | Up to 6 days back (buttons under the title), saved in your browser | Every analysed day is stored in `data/days/` and never analysed again (buttons under the title) |
+| Can be a public website | No, it's for yourself | Yes (GitHub Pages or your own server, see below) |
+
+## Replaying games
+
+Both versions let you click any analysed game to play through it:
+
+- **Blunder cards:** click the board or **▶ Replay game**. The game opens just before the blunder, with the move played (red arrow) and the engine's choice (green arrow).
+- **All games:** the list under the blunders has every analysed game, grouped by tournament and round, with a search box. Games with a blunder are marked **??**.
+
+In the viewer, use **← →** to step through the moves, **Home / End** to jump to the start or end, **F** to flip the board and **Esc** to close. You can also click a move in the list, or a point on the evaluation graph. The **??** button jumps to the blunder.
+
+## What's in the folder
 
 ```
-standalone/index.html         OPTION 1: the whole app in one page (downloads games, analyses them in the browser)
-standalone/start.sh           serves that page on http://localhost:8001
-
-index.html                    OPTION 2, client: the website, shows data/latest.json
-server/analyze.mjs            OPTION 2, server: the analysis run (Node.js + native Stockfish)
-server/core.mjs               all the chess rules: reading games, what counts as a blunder, transmission-error flags
+install.sh                    Option 2: installs chess.js (node_modules/) and Stockfish (stockfish/). Safe to run again.
+run.sh                        Option 2: analyses today's games and serves the site on http://localhost:8000
+index.html                    Option 2, client: the website, shows data/latest.json
+server/analyze.mjs            Option 2, server: the analysis run (Node.js + native Stockfish)
+server/core.mjs               the chess rules: reading games, what counts as a blunder, transmission-error flags
 server/uci.mjs                talks to the Stockfish program
-run.sh                        one command to set up, analyse and serve Option 2 on your own computer
-.github/workflows/update.yml   GitHub workflow: runs the analysis every 2 hours and saves the results
-data/latest.json              today's results (written by the script)
+data/latest.json              today's results (written by the analysis)
 data/days/<date>.json         one archive file per day
 data/state/<date>.json        progress, so each run only analyses newly finished games
+.github/workflows/update.yml  GitHub: runs the analysis every 5 hours and saves the results
+
+standalone/index.html         Option 1: the whole app in one page
+standalone/start.sh           Option 1: serves that page on http://localhost:8001
+standalone/game-viewer.js     the game viewer (board, moves, eval graph). Used by both options.
 ```
 
 # Option 1: Standalone
 
 ```bash
-bash standalone/start.sh       # opens http://localhost:8001
+bash standalone/start.sh             # http://localhost:8001 (opens in your browser if possible)
+PORT=9000 bash standalone/start.sh   # use another port
 ```
 
-The page downloads today's broadcasts from Lichess and analyses them with Stockfish in your browser. Blunders appear as they are found, and it checks for newly finished games every 5 minutes while the tab is open. Results for past days are saved in your browser, so they open instantly the next time.
+The page downloads today's broadcasts from Lichess and analyses them with Stockfish in your browser. Blunders appear as they are found, and it checks for newly finished games every 5 minutes while the tab is open. Earlier days (up to 6 back) are only analysed when you click their button; the results are then saved in your browser, so that day opens instantly the next time.
 
-`start.sh` only serves the page on your own computer; any static web server works too. The page loads chess.js and Stockfish from public CDNs, so it needs an internet connection.
+There's nothing to install: the page loads chess.js and Stockfish from public CDNs when it opens. `start.sh` only serves the page on your own computer; any static web server works too.
 
 # Option 2: Server + client
 
-The server part analyses the day's games with Stockfish every couple of hours and saves the results to `data/latest.json`. The website (`index.html`) only displays that file, so it loads instantly and does no chess analysis in the visitor's browser.
+The server part analyses the day's games with native Stockfish and saves the results to `data/latest.json`. The website (`index.html`) only displays that file, so it loads instantly and does no chess analysis in the visitor's browser.
 
-## Running it on your own computer
+## 1. Install (once)
 
 ```bash
-bash run.sh            # analyse today's games once, then serve the site at http://localhost:8000
-bash run.sh --watch    # keep running: re-analyse every 2 hours (stop with Ctrl+C)
+bash install.sh             # install what's missing
+bash install.sh --update    # also replace Stockfish with the newest official release
 ```
 
-The first time, `run.sh` installs `chess.js` and downloads the latest official Stockfish into `stockfish/`. It only needs Node.js 18+ and Python 3. Add settings in front of the command, for example `MAX_MINUTES=15 bash run.sh` for a short first try.
+It checks that Node.js 18+, npm, Python 3, curl and tar are installed (and tells you how to install any that are missing), installs `chess.js` into `node_modules/`, and downloads the latest official Stockfish for Linux into `stockfish/`. On Ubuntu/Debian the tools come from `sudo apt install nodejs npm python3 curl tar`.
 
-## Hosting it free on GitHub
+## 2. Run on your own computer
+
+```bash
+bash run.sh                    # serve http://localhost:8000; analyse now and then every 5 hours (stop with Ctrl+C)
+bash run.sh --once             # analyse once, then just keep serving the site
+MAX_MINUTES=10 bash run.sh     # shorter first try
+PORT=9000 bash run.sh          # use another port
+```
+
+If something is missing, `run.sh` runs `install.sh` for you first.
+
+Each run only analyses games that finished since the last run, and every day's results stay in `data/days/<date>.json`: a stored day is never analysed again, and the buttons under the title show it instantly. A run first finishes yesterday if yesterday's last run was before midnight, so games that ended late in the evening are included too. More settings are listed under [Server settings](#server-settings-option-2-environment-variables).
+
+## 3. Host it as a website (optional)
+
+### Free on GitHub
 
 1. Push this folder to a GitHub repository.
 2. **Settings → Pages:** "Deploy from a branch", branch `main`, folder `/ (root)`. The site appears at `https://<you>.github.io/<repo>/`.
 3. **Settings → Actions → General → Workflow permissions:** choose "Read and write permissions", so the workflow can save results.
-4. **Actions → Update blunders → Run workflow** to run it once now. After that it runs by itself every 2 hours.
+4. **Actions → Update blunders → Run workflow** to run it once now. After that it runs by itself every 5 hours.
 
-Each run:
-- installs Node.js, `chess.js` and the latest official Stockfish
-- analyses newly finished games
-- commits `data/` back to the repository, which updates the site
+Each run installs Node.js, `chess.js` and the latest Stockfish, analyses newly finished games, and commits `data/` back to the repository, which updates the site. GitHub's free runners have 4 CPU cores, which is plenty.
 
-GitHub's free runners have 4 CPU cores, which is plenty for this.
+The site only becomes public in step 2. Until then the workflow just saves results in the repository.
 
-## Running it on your own server (VPS) instead
+### On your own server (VPS)
 
 ```bash
 # once
-sudo apt install nodejs npm stockfish   # or download the newest Stockfish from stockfishchess.org
-cd ~/blundersite && npm install
+cd ~/blundersite && bash install.sh
 
-# every 2 hours (crontab -e)
-17 */2 * * *  cd ~/blundersite && TZ=Europe/Stockholm node server/analyze.mjs >> analyze.log 2>&1
+# every 5 hours (crontab -e)
+17 */5 * * *  cd ~/blundersite && TZ=Europe/Stockholm STOCKFISH_PATH="$(ls ~/blundersite/stockfish/*/stockfish-*)" node server/analyze.mjs >> analyze.log 2>&1
 ```
 
-Then serve the folder with any web server (nginx, Caddy, or `python3 -m http.server` for testing).
+Then serve the folder with any web server (nginx or Caddy).
+
+## Troubleshooting
+
+- **"No results yet" on http://localhost:8000:** the first analysis hasn't finished. Watch the terminal, and refresh when it says `Done`.
+- **"Port 8000 is already in use":** another copy is running. Stop it with Ctrl+C, or pick another port with `PORT=9000 bash run.sh`.
+- **Stockfish download fails:** check your internet connection and run `bash install.sh` again. You can also install Stockfish yourself and point to it with `STOCKFISH_PATH=/path/to/stockfish bash run.sh`.
+- **The standalone page stays on "Loading Stockfish…":** it needs an internet connection to load Stockfish from the CDN. Reload the page; if it still hangs, try another browser.
 
 # Which games and moves count
 

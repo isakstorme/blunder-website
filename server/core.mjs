@@ -209,6 +209,7 @@ export async function analyseGame(Chess, g, ev, { titles = TITLES, onPosition } 
     if (onPosition) onPosition();
     return r;
   }));
+  const evals = quick.map(q => q.w);                              // White-relative eval of every position, for the game viewer
   const found = [];
   for (let i = 0; i < P.length; i++){
     const p = P[i];
@@ -218,6 +219,7 @@ export async function analyseGame(Chess, g, ev, { titles = TITLES, onPosition } 
     if (sign * a >= STILL_WINNING + 60) continue;                 // still clearly winning afterwards
     if (sign * (wc(b) - wc(a)) < BLUNDER_WC * 0.6) continue;      // not even close to a blunder
     const db = await ev(p.fenBefore, true), da = await ev(p.fenAfter, true);
+    evals[i] = db.w; evals[i + 1] = da.w;                         // the deeper re-check is the better number
     const wcDrop = sign * (wc(db.w) - wc(da.w));
     if (wcDrop < BLUNDER_WC || sign * db.w < MAX_WORSE_BEFORE || sign * da.w >= STILL_WINNING || db.best === p.uci) continue;
     found.push({
@@ -231,14 +233,29 @@ export async function analyseGame(Chess, g, ev, { titles = TITLES, onPosition } 
   }
   // At most one blunder per game: keep its worst.
   found.sort((x, y) => y.wcDrop - x.wcDrop || y.drop - x.drop);
-  return { blunder: found[0] || null, positions: fens.length };
+  return { blunder: found[0] || null, positions: fens.length, evals };
+}
+
+export const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+/** The public record for one whole game (what the game viewer shows): moves as one SAN string, one eval per position. */
+export function gameRecord(g, evals, b){
+  const startFen = g.plies.length ? g.plies[0].fenBefore : START_FEN;
+  return {
+    key: g.key, white: g.white, black: g.black, wTitle: g.wTitle, bTitle: g.bTitle, wElo: g.wElo, bElo: g.bElo,
+    result: g.result, tour: g.tour, round: g.round, roundId: g.roundId, url: g.url,
+    ...(startFen !== START_FEN ? { startFen } : {}),
+    moves: g.plies.map(p => p.san).join(" "),
+    evals: evals ? evals.map(w => Math.round(w)) : null,
+    blunderPly: b ? b.ply : null
+  };
 }
 
 /** The public record for one blunder (what the website shows). */
 export function publicRecord(g, b){
   return {
     white: g.white, black: g.black, wTitle: g.wTitle, bTitle: g.bTitle, wElo: g.wElo, bElo: g.bElo,
-    result: g.result, tour: g.tour, round: g.round, url: g.url,
+    key: g.key, result: g.result, tour: g.tour, round: g.round, url: g.url,
     ...b
   };
 }

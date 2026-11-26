@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Blunder King — server analysis run.
-// Downloads today's finished games by titled players (GM, IM, WGM, WIM) from Lichess broadcasts, analyses them with native Stockfish and writes
-//   data/latest.json        what the website shows
-//   data/days/<date>.json   archive copy for that day
+// Downloads a day's finished games by titled players (GM, IM, WGM, WIM) from Lichess broadcasts, analyses them with native Stockfish and writes
+//   data/latest.json        what the website shows (today only)
+//   data/days/<date>.json   that day's results
 //   data/state/<date>.json  progress, so the next run only analyses newly finished games
 //
 // Lichess API rules (https://lichess.org/api): one request at a time; after an HTTP 429 wait a full minute.
@@ -17,6 +17,10 @@
 //   TZ               which day counts as "today"             (set in the workflow: Europe/Stockholm)
 //   DATA_DIR         output folder                           (default ./data)
 //   LICHESS_CONTACT  optional contact (URL or e-mail) added to the User-Agent so Lichess can reach you
+//
+// Usage:
+//   node server/analyze.mjs                     today (and first the rest of yesterday, if its last run was before midnight)
+//   node server/analyze.mjs --date 2026-11-25   one particular day
 
 import fs from "node:fs";
 import path from "node:path";
@@ -83,20 +87,56 @@ async function ev(fen, deep){
 }
 
 /* ---------------- main ---------------- */
-async function main(){
-  const now = Date.now();
-  const today = localDate(now);
-  const d0 = new Date(now); d0.setHours(0, 0, 0, 0);
-  const dayStart = d0.getTime(), dayEnd = dayStart + 86400000;
-  const statePath = path.join(CFG.dataDir, "state", `${today}.json`);
-  const state = readJson(statePath, { date: today, games: {}, doneRounds: {} });
-  log(`Blunder King run for ${today} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`);
+function dateArg(){
+  const i = process.argv.indexOf("--date");
+  if (i < 0) return null;
+  const v = process.argv[i + 1] || "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error(`--date needs a date like 2026-11-25, not "${v}"`);
+  return v;
+}
 
-  // 1. Which rounds?
-  const official = ndjson(await lichess("/api/broadcast?nb=60"));
-  let top = null; try { top = JSON.parse(await lichess("/api/broadcast/top?page=1")); } catch (e) { log("top broadcasts:", e.message); }
+async function main(){
+  const arg = dateArg();
+  if (arg) return analyseDay(arg);
+  // Finish yesterday first: games that ended after its last run (late rounds) would otherwise never be analysed.
+  // Only when yesterday was analysed at all and its results were saved before the day was over (or were cut short).
+  const y = new Date(); y.setHours(0, 0, 0, 0); const yEnd = y.getTime(); y.setDate(y.getDate() - 1);
+  const yesterday = localDate(y.getTime());
+  const prev = readJson(path.join(CFG.dataDir, "days", `${yesterday}.json`), null);
+  if (prev && (!prev.complete || new Date(prev.generatedAt).getTime() < yEnd)){
+    log(`Finishing ${yesterday} first (results saved before the day was over)`);
+    await analyseDay(yesterday);
+  }
+  await analyseDay(localDate(Date.now()));
+}
+
+async function analyseDay(today){
+  const now = Date.now();
+  const isToday = today === localDate(now);
+  const [Y, M, D] = today.split("-").map(Number);
+  const dayStart = new Date(Y, M - 1, D).getTime(), dayEnd = new Date(Y, M - 1, D + 1).getTime();
+  if (dayStart > now) throw new Error(`${today} is in the future`);
+  const statePath = path.join(CFG.dataDir, "state", `${today}.json`);
+  const STATE_VERSION = 2;                                // 2: every game also stores its moves + evals for the game viewer
+  let state = readJson(statePath, null);
+  if (!state || state.v !== STATE_VERSION){
+    // Older progress files have no move data: keep nothing finished, so those games are analysed again.
+    state = { v: STATE_VERSION, date: today, games: {}, doneRounds: {} };
+  }
+  log(`Blunder King run for ${today}${isToday ? "" : " (an earlier day)"} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`);
+
+  // 1. Which rounds? Earlier days need longer lists: tournaments that have finished since drop down Lichess's lists.
+  const official = ndjson(await lichess(`/api/broadcast?nb=${isToday ? 60 : 100}`));
+  const top = { active: [], past: { currentPageResults: [] } };
+  for (let page = 1; page <= (isToday ? 1 : 3); page++){
+    try {
+      const t = JSON.parse(await lichess(`/api/broadcast/top?page=${page}`));
+      top.active.push(...(t.active || []));
+      top.past.currentPageResults.push(...((t.past && t.past.currentPageResults) || []));
+    } catch (e) { log("top broadcasts:", e.message); }
+  }
   const { rounds, timeControl } = core.selectRounds(official, top, dayStart, dayEnd, now);
-  log(`${rounds.length} ${timeControl} rounds today`);
+  log(`${rounds.length} ${timeControl} rounds ${isToday ? "today" : "on " + today}`);
 
   // 2. Engine
   engine = await new UciEngine(CFG.stockfish).init({ threads: CFG.threads, hashMb: CFG.hashMb });
@@ -105,6 +145,36 @@ async function main(){
   // 3. Rounds → finished games → analysis (top-tier events first)
   const tours = new Map();
   let stoppedEarly = false;
+
+  // Output: one blunder per game, worst first. Written after every game, so the website fills in while a run is
+  // still going (complete: false), and once more at the end.
+  function writeResults(complete){
+    const roundIds = new Set(rounds.map(r => r.round.id));
+    const blunders = Object.values(state.games)
+      .filter(x => x.blunder && roundIds.has(x.roundId))
+      .map(x => x.blunder)
+      .sort((a, b) => b.wcDrop - a.wcDrop || b.drop - a.drop);
+    const out = {
+      date: today,
+      generatedAt: new Date().toISOString(),
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      timeControl,
+      complete,
+      engine: { name: engine.name, quickDepth: CFG.quick.depth, deepDepth: CFG.deep.depth },
+      gamesAnalysed: Object.values(state.games).filter(x => roundIds.has(x.roundId)).length,
+      rules: { blunderWinningChances: core.BLUNDER_WC, maxWorseBefore: core.MAX_WORSE_BEFORE, stillWinning: core.STILL_WINNING, titles: [...core.TITLES] },
+      tournaments: [...tours.values()],
+      blunders,
+      // Every analysed game, in tournament order (top tier first), for the "All games" list and the game viewer.
+      games: rounds.flatMap(({ round }) => Object.values(state.games).filter(x => x.roundId === round.id && x.game).map(x => x.game))
+    };
+    writeJson(path.join(CFG.dataDir, "days", `${today}.json`), out);
+    if (isToday) writeJson(path.join(CFG.dataDir, "latest.json"), out);
+    const days = fs.readdirSync(path.join(CFG.dataDir, "days")).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse();
+    writeJson(path.join(CFG.dataDir, "days", "index.json"), { days });
+    return { blunders, out };
+  }
+
   for (const { tour, round } of rounds){
     const T = tours.get(tour.id) || { name: tour.name, url: tour.url || round.url, tier: tour.tier || null,
       timeControl: (tour.info && (tour.info.fideTC || tour.info.tc)) || null, rounds: [] };
@@ -131,10 +201,12 @@ async function main(){
       if (state.games[game.key] && state.games[game.key].sig === sig) continue;   // analysed in an earlier run
       if (Date.now() - started > CFG.maxMs){ stoppedEarly = true; allDone = false; break; }
       const t0 = Date.now();
-      const { blunder, positions: np } = await core.analyseGame(Chess, game, ev, { onPosition: () => positions++ });
-      state.games[game.key] = { sig, tourId: tour.id, roundId: round.id, blunder: blunder ? core.publicRecord(game, blunder) : null };
+      const { blunder, positions: np, evals } = await core.analyseGame(Chess, game, ev, { onPosition: () => positions++ });
+      state.games[game.key] = { sig, tourId: tour.id, roundId: round.id, blunder: blunder ? core.publicRecord(game, blunder) : null,
+                                game: core.gameRecord(game, evals, blunder) };
       log(`  ${game.white} – ${game.black} (${np} positions, ${((Date.now() - t0) / 1000).toFixed(0)} s)${blunder ? `  blunder ${blunder.label}${blunder.suspect.length ? " [suspect]" : ""}` : ""}`);
       writeJson(statePath, state);                       // save progress after every game
+      writeResults(false);                               // and show what's found so far
     }
     if (allDone && round.finished) state.doneRounds[round.id] = { finishedGames: R.finishedGames, liveGames: 0, status: "finished" };
     log(`${tour.name} — ${round.name}: ${R.finishedGames} finished titled games, ${R.liveGames} still playing`);
@@ -142,28 +214,8 @@ async function main(){
   await engine.quit();
   writeJson(statePath, state);
 
-  // 4. Output: one blunder per game, worst first.
-  const roundIds = new Set(rounds.map(r => r.round.id));
-  const blunders = Object.values(state.games)
-    .filter(x => x.blunder && roundIds.has(x.roundId))
-    .map(x => x.blunder)
-    .sort((a, b) => b.wcDrop - a.wcDrop || b.drop - a.drop);
-  const out = {
-    date: today,
-    generatedAt: new Date().toISOString(),
-    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-    timeControl,
-    complete: !stoppedEarly,
-    engine: { name: engine.name, quickDepth: CFG.quick.depth, deepDepth: CFG.deep.depth },
-    gamesAnalysed: Object.values(state.games).filter(x => roundIds.has(x.roundId)).length,
-    rules: { blunderWinningChances: core.BLUNDER_WC, maxWorseBefore: core.MAX_WORSE_BEFORE, stillWinning: core.STILL_WINNING, titles: [...core.TITLES] },
-    tournaments: [...tours.values()],
-    blunders
-  };
-  writeJson(path.join(CFG.dataDir, "days", `${today}.json`), out);
-  writeJson(path.join(CFG.dataDir, "latest.json"), out);
-  const days = fs.readdirSync(path.join(CFG.dataDir, "days")).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => f.slice(0, 10)).sort().reverse();
-  writeJson(path.join(CFG.dataDir, "days", "index.json"), { days });
+  // 4. Final output
+  const { blunders, out } = writeResults(!stoppedEarly);
   log(`Done: ${blunders.length} blunders from ${out.gamesAnalysed} games, ${positions} positions analysed this run, ${((Date.now() - started) / 60000).toFixed(1)} min${stoppedEarly ? " (time limit reached; next run continues)" : ""}`);
 }
 

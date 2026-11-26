@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="game-viewer.js"></script>
 <style>
   :root{
     --bg:#14110f; --panel:#1d1916; --panel2:#262019; --line:#3a3128;
@@ -79,6 +80,23 @@
   .evbar .dot.b{background:var(--good)} .evbar .dot.a{background:var(--bad)}
   .open{margin-top:auto;font-size:14px;font-weight:600;text-decoration:none}
   .open:hover{text-decoration:underline}
+  .replay{align-self:flex-start;font:600 14px Inter,sans-serif;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--gold);background:rgba(217,164,65,.12);color:var(--gold)}
+  .replay:hover{background:rgba(217,164,65,.22)}
+  .card .board.click{cursor:pointer}
+  .card .board.click:hover{outline:2px solid var(--gold);outline-offset:2px}
+  /* all games */
+  .allgames{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .allgames h2{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0;flex:1}
+  .ag-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .ag-head input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;min-width:0;flex:0 1 240px}
+  .ag-group{font-size:13px;color:var(--muted);font-weight:600;margin:14px 0 4px}
+  .ag-row{display:flex;width:100%;align-items:center;gap:10px;text-align:left;font:500 14px Inter,sans-serif;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 4px;color:var(--ink);cursor:pointer}
+  .ag-row:hover{background:var(--panel2)}
+  .ag-row .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ag-row .t{color:var(--gold);font-weight:700;margin-right:3px}
+  .ag-row .res{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:13px}
+  .ag-row .bl{font:700 12px "JetBrains Mono",monospace;color:#ff8a76;background:var(--bad-soft);border-radius:4px;padding:1px 6px}
+  .ag-empty{color:var(--muted);font-size:14px;padding:10px 4px}
   /* board */
   .board{position:relative;width:var(--bw);height:var(--bw);flex:0 0 var(--bw);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);box-shadow:0 6px 18px rgba(0,0,0,.4)}
   .sq{position:relative;display:flex;align-items:center;justify-content:center}
@@ -127,6 +145,10 @@
     <main>
       <div class="summary" id="summary"></div>
       <div id="results"><div class="empty">Press <b>Find blunders</b> to scan today's broadcasts.</div></div>
+      <section class="allgames" id="allgames" hidden>
+        <div class="ag-head"><h2 id="ag-title">All games</h2><input id="ag-search" type="search" placeholder="Search player or event" aria-label="Search games"></div>
+        <div id="ag-list"></div>
+      </section>
     </main>
     <aside>
       <h2>Rounds scanned</h2>
@@ -421,6 +443,7 @@ const S = {
   speed: "normal", day: null, pgnCache: new Map(), analysed: new Set(),
   selected: null,          // "YYYY-MM-DD" of a chosen past day, or null = follow today
   results: new Map(), rounds: [], scanning: false, runId: 0,
+  games: new Map(),        // key → every analysed game of the day (for "All games" and the game viewer)
   stats: { games: 0, positions: 0 }
 };
 
@@ -480,6 +503,7 @@ async function analyseGame(g, runId, onPos){
     return evalPos(f, false).then(r => { onPos(); return r; });
   }));
   if (runId !== S.runId) return;
+  g.evals = quick.map(q => q.w);                       // eval of every position, for the game viewer
   // Re-derive this game's blunders from scratch: live feeds sometimes send a wrong move (DGT board glitch)
   // that Lichess corrects later, so results from an earlier version of the game must not linger.
   for (const id of [...S.results.keys()]) if (id.startsWith(g.key + ":")) S.results.delete(id);
@@ -498,6 +522,7 @@ async function analyseGame(g, runId, onPos){
     if (runId !== S.runId) return;
     const p = P[i];
     const [db, da] = await Promise.all([evalPos(p.fenBefore, true), evalPos(p.fenAfter, true)]);
+    g.evals[i] = db.w; g.evals[i + 1] = da.w;         // the deeper re-check is the better number
     const sign = p.color === "w" ? 1 : -1;
     const drop = sign * (clampCap(db.w) - clampCap(da.w));
     const wcDrop = sign * (wc(db.w) - wc(da.w));
@@ -544,11 +569,17 @@ function renderDays(){
 const savedDayKey = k => "bw-day-" + k;
 function saveDay(k){
   const lite = g => ({ key: g.key, white: g.white, black: g.black, wTitle: g.wTitle, bTitle: g.bTitle, wElo: g.wElo, bElo: g.bElo, result: g.result, url: g.url, tour: g.tour, round: g.round, live: false });
-  store.set(savedDayKey(k), {
+  const full = g => ({ ...lite(g), moves: g.moves || (g.plies || []).map(p => p.san).join(" "),
+    startFen: g.startFen || (g.plies && g.plies.length && g.plies[0].fenBefore !== START_FEN ? g.plies[0].fenBefore : undefined),
+    evals: g.evals ? g.evals.map(Math.round) : null });
+  const day = {
     stats: S.stats,
+    games: [...S.games.values()].map(full),
     results: [...S.results.values()].map(r => ({ ...r, g: lite(r.g) })),
     rounds: S.rounds.map(R => ({ tour: { name: R.tour.name }, round: { name: R.round.name, url: R.round.url, finished: true }, nGames: R.nGames, nTitled: R.nTitled, nLive: R.nLive, error: R.error }))
-  });
+  };
+  store.set(savedDayKey(k), day);
+  if (!store.get(savedDayKey(k), null)){ delete day.games; store.set(savedDayKey(k), day); }   // storage full: save without the full games
   // keep only the saved days that are still within the day buttons
   try { for (let i = localStorage.length - 1; i >= 0; i--){ const n = localStorage.key(i); if (n && n.startsWith("bw-day-") && !validPastKey(n.slice(7))) localStorage.removeItem(n); } } catch {}
 }
@@ -557,7 +588,7 @@ function selectDay(k, force){
   if (!force && next === S.selected && S.day != null) return;
   S.runId++; pool.cancel(); S.scanning = false;
   S.selected = next; S.day = null;
-  S.results.clear(); S.pgnCache.clear(); S.analysed.clear(); S.rounds = []; S.stats = { games: 0, positions: 0 };
+  S.results.clear(); S.games.clear(); S.pgnCache.clear(); S.analysed.clear(); S.rounds = []; S.stats = { games: 0, positions: 0 };
   setProg(0); renderDays(); renderEvents(); render();
   scan();
 }
@@ -568,12 +599,13 @@ async function scan(){
   if (S.selected && !validPastKey(S.selected)) S.selected = null;   // e.g. a day that has scrolled out of the list
   const key = currentKey(), isToday = isTodaySelected();
   const dayStart = keyToDate(key).getTime(), dayEnd = dayStart + 86400000;
-  if (S.day !== dayStart){ S.results.clear(); S.pgnCache.clear(); S.analysed.clear(); S.day = dayStart; }   // new day: start fresh; otherwise keep showing results while refreshing
+  if (S.day !== dayStart){ S.results.clear(); S.games.clear(); S.pgnCache.clear(); S.analysed.clear(); S.day = dayStart; }   // new day: start fresh; otherwise keep showing results while refreshing
   renderDays();
   if (!isToday){
     const saved = store.get(savedDayKey(key), null);
     if (saved && saved.results){
       S.results = new Map(saved.results.map(r => [r.id, r])); S.stats = saved.stats || { games: 0, positions: 0 };
+      S.games = new Map((saved.games || []).map(g => [g.key, g]));
       S.rounds = saved.rounds || []; renderEvents(); render(); setProg(1);
       setStatus(`Saved results for ${dayName(key, true)}: ${S.stats.games} games were analysed.`);
       S.scanning = false; return;
@@ -646,6 +678,7 @@ async function scan(){
           if (runId !== S.runId) return;
           S.analysed.add(sig);
         }
+        if (g.evals || !S.games.has(g.key)) S.games.set(g.key, g);   // keep the analysed copy (with evals) on later refreshes
         games.push(g); S.stats.games = games.length; render();
       }
     }
@@ -653,6 +686,7 @@ async function scan(){
     setProg(1);
     const keys = new Set(games.map(g => g.key));
     for (const [id, r] of S.results) if (!keys.has(r.g.key)) S.results.delete(id);
+    for (const k of [...S.games.keys()]) if (!keys.has(k)) S.games.delete(k);
     render();
     if (isToday) setStatus(`Up to date — ${games.length} games analysed at ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. Next check in 5 minutes.`);
     else { saveDay(key); setStatus(`Done — ${games.length} games ${dayPhrase()} analysed. Saved in this browser, so this day opens instantly next time.`); }
@@ -662,6 +696,50 @@ async function scan(){
     if (runId === S.runId) S.scanning = false;
     Cache.save();
   }
+}
+
+/* ---------------- game viewer ---------------- */
+const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+// The worst blunder of a game (the one shown on its card), or null.
+function worstBlunder(key){
+  let best = null;
+  for (const r of S.results.values()){
+    if (r.g.key !== key || r.wcDrop < BLUNDER_WC || !S.titles.has(r.color === "w" ? r.g.wTitle : r.g.bTitle)) continue;
+    if (!best || r.wcDrop > best.wcDrop || (r.wcDrop === best.wcDrop && r.drop > best.drop)) best = r;
+  }
+  return best;
+}
+// A game in the shape GameViewer.open() expects. Works for games analysed now (plies) and saved days (moves string).
+function viewerGame(g){
+  const b = worstBlunder(g.key);
+  const P = g.plies;
+  return {
+    white: g.white, black: g.black, wTitle: g.wTitle, bTitle: g.bTitle, wElo: g.wElo, bElo: g.bElo,
+    result: g.result, tour: g.tour, round: g.round, url: g.url,
+    startFen: P ? (P.length && P[0].fenBefore !== START_FEN ? P[0].fenBefore : undefined) : g.startFen,
+    moves: P ? P.map(p => p.san) : g.moves,
+    evals: g.evals || null,
+    blunderPly: b ? b.i : null, bestUci: b ? b.bestUci : null, bestSan: b ? b.bestSan : null
+  };
+}
+function renderAllGames(){
+  const all = [...S.games.values()];
+  $("#allgames").hidden = !all.length;
+  $("#ag-title").textContent = `All games (${all.length})`;
+  const q = $("#ag-search").value.trim().toLowerCase();
+  const shown = q ? all.filter(g => [g.white, g.black, g.tour, g.round].some(x => String(x || "").toLowerCase().includes(q))) : all;
+  if (!shown.length){ $("#ag-list").innerHTML = `<div class="ag-empty">No games match “${esc(q)}”.</div>`; return; }
+  let html = "", group = null;
+  for (const g of shown){
+    const gr = `${g.tour} · ${g.round}`;
+    if (gr !== group){ group = gr; html += `<div class="ag-group">${esc(gr)}</div>`; }
+    const who = (t, n) => `${t ? `<span class="t">${esc(t)}</span>` : ""}${esc(n)}`;
+    html += `<button type="button" class="ag-row" data-game="${esc(g.key)}">
+      <span class="who">${who(g.wTitle, g.white)} – ${who(g.bTitle, g.black)}</span>
+      ${worstBlunder(g.key) ? `<span class="bl" title="This game has a blunder">??</span>` : ""}
+      <span class="res">${esc(g.result || "")}</span></button>`;
+  }
+  $("#ag-list").innerHTML = html;
 }
 
 /* ---------------- rendering ---------------- */
@@ -698,6 +776,7 @@ function boardHTML(fen, played, best, flip){
 function evDot(w){ const p = clampCap(w) / CAP; return 50 + 50 * Math.tanh(p * 2.2); }
 
 function render(){
+  renderAllGames();
   // At most one blunder per game: keep only that game's worst.
   const perGame = new Map();
   for (const r of S.results.values()){
@@ -719,13 +798,15 @@ function render(){
   }
   $("#results").innerHTML = list.map((r, k) => {
     const g = r.g, white = r.color === "w";
+    const canReplay = S.games.has(g.key);
+    const board = boardHTML(r.fenBefore, { from: r.from, to: r.to }, r.bestUci, !white);
     const mover = white ? g.white : g.black;
     const pl = (t, n, e, isB) => `<span class="${isB ? "blunderer" : ""}">${t ? `<span class="t">${esc(t)}</span>` : ""}${esc(n)}</span>${e ? ` <span class="elo">${esc(e)}</span>` : ""}`;
     const sideWord = white ? "White" : "Black";
     const mv = x => (white ? x : -x);
     const res = g.result && g.result !== "*" ? ` · ${esc(g.result)}` : "";
     return `<article class="card${k === 0 ? " top1" : ""}${r.suspect && r.suspect.length ? " suspect" : ""}">
-      ${boardHTML(r.fenBefore, { from: r.from, to: r.to }, r.bestUci, !white)}
+      ${canReplay ? board.replace('class="board"', `class="board click" data-game="${esc(g.key)}" title="Replay the whole game"`) : board}
       <div class="info">
         <div class="rowtop"><span class="rank">#${k + 1}</span>${Math.abs(r.after) > MATE - 1000 ? `<span class="mate-tag">allows mate</span>` : ""}${g.live ? `<span class="live">LIVE</span>` : ""}${r.suspect && r.suspect.length ? `<span class="sus-tag">⚠ Possible transmission error</span>` : ""}</div>
         ${r.suspect && r.suspect.length ? `<div class="sus">This may not be a move that was really played. The board's signal might have sent a wrong move:<ul>${r.suspect.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
@@ -735,6 +816,7 @@ function render(){
         <div class="line">Eval for ${sideWord}: <b>${fmtEval(mv(r.before))}</b> → <b style="color:#ff8a76">${fmtEval(mv(r.after))}</b></div>
         <div class="evbar"><span>White</span><span class="track"><span class="dot b" style="left:${evDot(r.before)}%"></span><span class="dot a" style="left:${evDot(r.after)}%"></span></span><span>${fmtEval(r.before)} → ${fmtEval(r.after)}</span></div>
         ${r.bestSan ? `<div class="line">Engine preferred <span class="mv good">${esc(r.bestSan)}</span></div>` : ""}
+        ${canReplay ? `<button type="button" class="replay" data-game="${esc(g.key)}">▶ Replay game</button>` : ""}
         <a class="open" href="${esc(g.url)}" target="_blank" rel="noopener">Open game on Lichess ↗</a>
       </div>
     </article>`;
@@ -754,6 +836,14 @@ function renderEvents(){
 /* ---------------- wiring ---------------- */
 function init(){
   Cache.load();
+  $("#ag-search").addEventListener("input", renderAllGames);
+  // Any element with data-game opens that game in the viewer.
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-game]");
+    if (!el || !window.GameViewer) return;
+    const g = S.games.get(el.dataset.game);
+    if (g) GameViewer.open(viewerGame(g));
+  });
   const h = location.hash.slice(1);
   S.selected = validPastKey(h) ? h : null;
   window.addEventListener("hashchange", () => selectDay(location.hash.slice(1)));

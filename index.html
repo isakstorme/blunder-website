@@ -79,6 +79,27 @@
   .evbar .dot.b{background:var(--good)} .evbar .dot.a{background:var(--bad)}
   .open{margin-top:auto;font-size:14px;font-weight:600;text-decoration:none}
   .open:hover{text-decoration:underline}
+  .replay{align-self:flex-start;font:600 14px Inter,sans-serif;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid var(--gold);background:rgba(217,164,65,.12);color:var(--gold)}
+  .replay:hover{background:rgba(217,164,65,.22)}
+  .card .board.click{cursor:pointer}
+  .card .board.click:hover{outline:2px solid var(--gold);outline-offset:2px}
+  .days{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .days a{font:600 13px Inter,sans-serif;color:var(--muted);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .days a:hover{color:var(--ink);border-color:var(--dim)}
+  .days a.on{color:#fff;background:var(--bad);border-color:var(--bad)}
+  /* all games */
+  .allgames{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .allgames h2{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0;flex:1}
+  .ag-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .ag-head input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;min-width:0;flex:0 1 240px}
+  .ag-group{font-size:13px;color:var(--muted);font-weight:600;margin:14px 0 4px}
+  .ag-row{display:flex;width:100%;align-items:center;gap:10px;text-align:left;font:500 14px Inter,sans-serif;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 4px;color:var(--ink);cursor:pointer}
+  .ag-row:hover{background:var(--panel2)}
+  .ag-row .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ag-row .t{color:var(--gold);font-weight:700;margin-right:3px}
+  .ag-row .res{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:13px}
+  .ag-row .bl{font:700 12px "JetBrains Mono",monospace;color:#ff8a76;background:var(--bad-soft);border-radius:4px;padding:1px 6px}
+  .ag-empty{color:var(--muted);font-size:14px;padding:10px 4px}
   /* board */
   .board{position:relative;width:var(--bw);height:var(--bw);flex:0 0 var(--bw);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);box-shadow:0 6px 18px rgba(0,0,0,.4)}
   .sq{position:relative;display:flex;align-items:center;justify-content:center}
@@ -121,8 +142,9 @@
 <div class="wrap">
   <header>
     <h1>Blunder <em>King</em></h1>
-    <p class="sub">Today's worst blunders by GMs, IMs, WGMs and WIMs in finished classical games broadcast on Lichess, worst first. A move only counts if the player was no more than 1 pawn worse before it and is no longer winning after it.</p>
+    <p class="sub"><span id="day-word">Today's worst blunders</span> by GMs, IMs, WGMs and WIMs in finished classical games broadcast on Lichess, worst first. A move only counts if the player was no more than 1 pawn worse before it and is no longer winning after it.</p>
     <span class="by-lichess">Game data from <a href="https://lichess.org/broadcast">Lichess.org</a> broadcasts</span>
+    <nav class="days" id="days" aria-label="Choose a day" hidden></nav>
   </header>
 
   <div class="status"><span id="status">Loading today's blunders…</span></div>
@@ -130,6 +152,10 @@
   <main>
     <div class="summary" id="summary"></div>
     <div id="results"></div>
+    <section class="allgames" id="allgames" hidden>
+      <div class="ag-head"><h2 id="ag-title">All games</h2><input id="ag-search" type="search" placeholder="Search player or event" aria-label="Search games"></div>
+      <div id="ag-list"></div>
+    </section>
     <details class="tours" id="tours" hidden>
       <summary id="tours-summary">Tournaments analysed</summary>
       <div id="tours-list"></div>
@@ -145,9 +171,11 @@
   </footer>
 </div>
 
+<script src="standalone/game-viewer.js"></script>
 <script>
 "use strict";
 const MATE = 100000, CAP = 1000;
+let GAMES = new Map();   // key → full game (moves + evals) from data/latest.json
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clampCap = v => Math.max(-CAP, Math.min(CAP, v));
@@ -202,8 +230,10 @@ function card(r, k){
   const pl = (t, n, e, isB) => `<span class="${isB ? "blunderer" : ""}">${t ? `<span class="t">${esc(t)}</span>` : ""}${esc(n)}</span>${e ? ` <span class="elo">${esc(e)}</span>` : ""}`;
   const mv = x => (white ? x : -x);
   const sus = r.suspect && r.suspect.length;
+  const canReplay = r.key && GAMES.has(r.key);
+  const board = boardHTML(r.fenBefore, { from: r.from, to: r.to }, r.bestUci, !white);
   return `<article class="card${k === 0 ? " top1" : ""}${sus ? " suspect" : ""}">
-    ${boardHTML(r.fenBefore, { from: r.from, to: r.to }, r.bestUci, !white)}
+    ${canReplay ? board.replace('class="board"', `class="board click" data-game="${esc(r.key)}" title="Replay the whole game"`) : board}
     <div class="info">
       <div class="rowtop"><span class="rank">#${k + 1}</span>${Math.abs(r.after) > MATE - 1000 ? `<span class="mate-tag">allows mate</span>` : ""}${sus ? `<span class="sus-tag">⚠ Possible transmission error</span>` : ""}</div>
       ${sus ? `<div class="sus">This may not be a move that was really played. The board's signal might have sent a wrong move:<ul>${r.suspect.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
@@ -213,6 +243,7 @@ function card(r, k){
       <div class="line">Eval for ${sideWord}: <b>${fmtEval(mv(r.before))}</b> → <b style="color:#ff8a76">${fmtEval(mv(r.after))}</b></div>
       <div class="evbar"><span>White</span><span class="track"><span class="dot b" style="left:${evDot(r.before)}%"></span><span class="dot a" style="left:${evDot(r.after)}%"></span></span><span>${fmtEval(r.before)} → ${fmtEval(r.after)}</span></div>
       ${r.bestSan ? `<div class="line">Engine preferred <span class="mv good">${esc(r.bestSan)}</span></div>` : ""}
+      ${canReplay ? `<button type="button" class="replay" data-game="${esc(r.key)}">▶ Replay game</button>` : ""}
       <a class="open" href="${esc(r.url)}" target="_blank" rel="noopener">Open game on Lichess ↗</a>
     </div>
   </article>`;
@@ -220,11 +251,14 @@ function card(r, k){
 
 function render(d){
   const list = d.blunders || [];
+  GAMES = new Map((d.games || []).map(g => [g.key, { ...g, ...(blunderFor(list, g.key) || {}) }]));
   const updated = new Date(d.generatedAt);
   const ago = Math.round((Date.now() - updated) / 60000);
   const when = updated.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  $("#status").textContent = `Updated ${when}${ago >= 1 ? ` (${ago < 120 ? ago + " min" : Math.round(ago / 60) + " h"} ago)` : ""} · checked again every couple of hours` +
-    (d.complete === false ? " · more games will be added at the next update" : "");
+  $("#status").textContent = DAY
+    ? `Results for ${dayName(DAY, true)}, saved ${updated.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}` + (d.complete === false ? " · not every game was analysed" : "")
+    : `Updated ${when}${ago >= 1 ? ` (${ago < 120 ? ago + " min" : Math.round(ago / 60) + " h"} ago)` : ""} · checked again every 5 hours` +
+      (d.complete === false ? " · more games will be added at the next update" : "");
   const sus = list.filter(r => r.suspect && r.suspect.length).length;
   $("#summary").innerHTML = `
     <div>Blunders<b>${list.length}</b></div>
@@ -232,6 +266,7 @@ function render(d){
     <div>Games analysed<b>${d.gamesAnalysed || 0}</b></div>
     <div>Tournaments<b>${(d.tournaments || []).length}</b></div>`;
   $("#results").innerHTML = list.length ? list.map(card).join("")
+    : DAY ? `<div class="empty">${d.gamesAnalysed ? `No blunders by GMs, IMs, WGMs or WIMs ${dayPhrase()}.` : `No finished games with GMs, IMs, WGMs or WIMs ${dayPhrase()}.`}</div>`
     : `<div class="empty">${d.gamesAnalysed ? "No blunders by GMs, IMs, WGMs or WIMs in today's finished games so far." : "No finished games with GMs, IMs, WGMs or WIMs yet today."} Check back later: games are added as they finish.</div>`;
 
   const T = d.tournaments || [];
@@ -243,20 +278,99 @@ function render(d){
       <div>${t.rounds.map(r => `<a class="rnd" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>`).join(" · ")}</div>
       <div>${fin} finished titled game${fin === 1 ? "" : "s"}${live ? ` · ${live} still playing` : ""}</div></div>`;
   }).join("");
+  renderAllGames();
   const ver = ((d.engine && d.engine.name) || "").match(/Stockfish\s+([\w.]+)/);
   $("#sf-version").textContent = ver ? " " + ver[1] : "";
 }
 
+// The blunder details the viewer needs (best move) for a game, if it had a blunder.
+function blunderFor(list, key){
+  const b = list.find(x => x.key === key);
+  return b ? { bestUci: b.bestUci, bestSan: b.bestSan } : null;
+}
+
+function renderAllGames(){
+  const all = [...GAMES.values()];
+  $("#allgames").hidden = !all.length;
+  $("#ag-title").textContent = `All games (${all.length})`;
+  const q = $("#ag-search").value.trim().toLowerCase();
+  const shown = q ? all.filter(g => [g.white, g.black, g.tour, g.round].some(x => String(x || "").toLowerCase().includes(q))) : all;
+  if (!shown.length){ $("#ag-list").innerHTML = `<div class="ag-empty">No games match “${esc(q)}”.</div>`; return; }
+  let html = "", group = null;
+  for (const g of shown){
+    const gr = `${g.tour} · ${g.round}`;
+    if (gr !== group){ group = gr; html += `<div class="ag-group">${esc(gr)}</div>`; }
+    const who = (t, n) => `${t ? `<span class="t">${esc(t)}</span>` : ""}${esc(n)}`;
+    html += `<button type="button" class="ag-row" data-game="${esc(g.key)}">
+      <span class="who">${who(g.wTitle, g.white)} – ${who(g.bTitle, g.black)}</span>
+      ${g.blunderPly != null ? `<span class="bl" title="This game has a blunder">??</span>` : ""}
+      <span class="res">${esc(g.result || "")}</span></button>`;
+  }
+  $("#ag-list").innerHTML = html;
+}
+$("#ag-search").addEventListener("input", renderAllGames);
+
+// Any element with data-game opens that game in the viewer.
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-game]");
+  if (!el || !window.GameViewer) return;
+  const g = GAMES.get(el.dataset.game);
+  if (g) GameViewer.open(g);
+});
+
+/* ---------------- days ----------------
+ * The server keeps every day's results in data/days/<date>.json and lists them in data/days/index.json.
+ * "Today" is data/latest.json; earlier days are just loaded from their file (they are never analysed again). */
+let DAY = null;        // "YYYY-MM-DD" of a chosen earlier day, or null = today
+let DAYS = [];         // stored days, newest first
+let TODAY = null;      // the server's "today" (date of data/latest.json)
+const DAYS_SHOWN = 14;
+const keyToDate = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+function dayName(k, long){
+  const base = TODAY ? keyToDate(TODAY) : new Date(new Date().setHours(0, 0, 0, 0));
+  const diff = Math.round((base - keyToDate(k)) / 86400000);
+  if (diff === 0) return long ? "today" : "Today";
+  if (diff === 1) return long ? "yesterday" : "Yesterday";
+  return keyToDate(k).toLocaleDateString([], long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" });
+}
+const dayPhrase = () => DAY ? (/^(today|yesterday)$/.test(dayName(DAY, true)) ? dayName(DAY, true) : "on " + dayName(DAY, true)) : "today";
+function renderDays(){
+  const past = DAYS.filter(k => k !== TODAY).slice(0, DAYS_SHOWN);
+  $("#days").hidden = !past.length;
+  $("#days").innerHTML = [`<a href="#today" class="${DAY ? "" : "on"}">Today</a>`]
+    .concat(past.map(k => `<a href="#${k}" class="${k === DAY ? "on" : ""}">${esc(dayName(k))}</a>`)).join("");
+  $("#day-word").textContent = DAY ? `Worst blunders ${dayPhrase()}` : "Today's worst blunders";
+}
+function dayFromHash(){ const h = location.hash.slice(1); return /^\d{4}-\d{2}-\d{2}$/.test(h) ? h : null; }
+window.addEventListener("hashchange", () => { DAY = dayFromHash(); if (DAY && DAY === TODAY) DAY = null; GAMES = new Map(); $("#results").innerHTML = ""; load(); });
+
+let loadId = 0;
 async function load(){
+  const id = ++loadId;
   try {
-    const r = await fetch("data/latest.json?t=" + Date.now(), { cache: "no-store" });
+    try {
+      const ix = await fetch("data/days/index.json?t=" + Date.now(), { cache: "no-store" });
+      if (ix.ok) DAYS = ((await ix.json()).days || []).filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k));
+    } catch {}
+    const r = await fetch((DAY ? `data/days/${DAY}.json` : "data/latest.json") + "?t=" + Date.now(), { cache: "no-store" });
+    if (id !== loadId) return;           // a different day was chosen meanwhile
+    renderDays();
+    if (r.status === 404 && DAY){
+      $("#status").textContent = `No results for ${dayName(DAY, true)}.`;
+      $("#results").innerHTML = `<div class="empty">This day wasn't analysed by the server. Only days when the analysis ran are stored.</div>`;
+      $("#summary").innerHTML = ""; $("#allgames").hidden = true; $("#tours").hidden = true;
+      return;
+    }
     if (r.status === 404){
       $("#status").textContent = "No results yet.";
       $("#results").innerHTML = `<div class="empty">No results yet: the analysis hasn't run, or hasn't finished its first run. Run <code>bash run.sh</code> in the site's folder; this page picks up the results when it's done.</div>`;
       return;
     }
     if (!r.ok) throw new Error(`Could not load results (${r.status}).`);
-    render(await r.json());
+    const d = await r.json();
+    if (id !== loadId) return;
+    if (!DAY){ TODAY = d.date || TODAY; renderDays(); }
+    render(d);
   } catch (e){
     $("#status").innerHTML = `<span class="err">${esc(e.message || "Could not load results.")}</span>`;
     $("#results").innerHTML = location.protocol === "file:"
@@ -264,8 +378,9 @@ async function load(){
       : `<div class="empty">The results couldn't be loaded. Try again in a moment.</div>`;
   }
 }
+DAY = dayFromHash();
 load();
-setInterval(load, 60 * 1000);   // pick up new results without reloading
+setInterval(() => { if (!DAY) load(); }, 60 * 1000);   // today: pick up new results without reloading (earlier days don't change)
 </script>
 </body>
 </html>
