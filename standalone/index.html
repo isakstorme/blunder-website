@@ -105,6 +105,10 @@
   footer{margin-top:40px;color:var(--dim);font-size:13px;max-width:760px}
   footer .credit{color:var(--muted);font-size:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
   footer .credit b{color:var(--ink);font-weight:600}
+  .days{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .days a{font:600 13px Inter,sans-serif;color:var(--muted);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .days a:hover{color:var(--ink);border-color:var(--dim)}
+  .days a.on{color:#fff;background:var(--bad);border-color:var(--bad)}
   .by-lichess{display:inline-block;margin-top:8px;font-size:13px;color:var(--dim)}
 </style>
 </head>
@@ -112,8 +116,9 @@
 <div class="wrap">
   <header>
     <h1>Blunder <em>King</em></h1>
-    <p class="sub">Today's worst blunders by GMs and IMs in finished classical games broadcast on Lichess, worst first. A move only counts if the player was no more than 1 pawn worse before it and is no longer winning after it. Games are added as they finish; the page checks every 5 minutes.</p>
+    <p class="sub"><span id="day-word">Today's worst blunders</span> by GMs, IMs, WGMs and WIMs in finished classical games broadcast on Lichess, worst first. A move only counts if the player was no more than 1 pawn worse before it and is no longer winning after it. Games are added as they finish; the page checks every 5 minutes.</p>
     <span class="by-lichess">Game data from <a href="https://lichess.org/broadcast">Lichess.org</a> broadcasts</span>
+    <nav class="days" id="days" aria-label="Choose a day"></nav>
   </header>
 
   <div class="status"><div class="bar"><i id="prog"></i></div><span id="status">Ready.</span></div>
@@ -229,15 +234,18 @@ function getText(url){
 const ndjson = t => t.split("\n").filter(l => l.trim()).map(l => JSON.parse(l));
 
 async function loadRounds(dayStart, dayEnd, isToday){
+  // Past days need a longer list: tournaments that have since finished drop down Lichess's lists.
   const byId = new Map();
   const add = (tour, round) => { if (tour && round && round.id && !byId.has(round.id)) byId.set(round.id, { tour, round }); };
   try {
-    for (const t of ndjson(await getText(`${API}/api/broadcast?nb=60`))) for (const r of (t.rounds || [])) add(t.tour, r);
+    for (const t of ndjson(await getText(`${API}/api/broadcast?nb=${isToday ? 60 : 100}`))) for (const r of (t.rounds || [])) add(t.tour, r);
   } catch (e) { console.warn(e); }
   try {
-    const top = JSON.parse(await getText(`${API}/api/broadcast/top?page=1`));
-    for (const x of (top.active || [])) add(x.tour, x.round);
-    for (const x of ((top.past && top.past.currentPageResults) || [])) add(x.tour, x.round);
+    for (let page = 1; page <= (isToday ? 1 : 3); page++){
+      const top = JSON.parse(await getText(`${API}/api/broadcast/top?page=${page}`));
+      for (const x of (top.active || [])) add(x.tour, x.round);
+      for (const x of ((top.past && top.past.currentPageResults) || [])) add(x.tour, x.round);
+    }
   } catch (e) { console.warn(e); }
   if (!byId.size) throw new Error("Could not load broadcasts from Lichess.");
   const now = Date.now();
@@ -409,8 +417,9 @@ function uciToSan(fen, uci){
 
 /* ---------------- state ---------------- */
 const S = {
-  titles: new Set(["GM", "IM"]),
+  titles: new Set(["GM", "IM", "WGM", "WIM"]),
   speed: "normal", day: null, pgnCache: new Map(), analysed: new Set(),
+  selected: null,          // "YYYY-MM-DD" of a chosen past day, or null = follow today
   results: new Map(), rounds: [], scanning: false, runId: 0,
   stats: { games: 0, positions: 0 }
 };
@@ -507,22 +516,80 @@ async function analyseGame(g, runId, onPos){
   render();
 }
 
+/* ---------------- days ---------------- */
+const DAYS_BACK = 6;                                    // today + the 6 days before it
+const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const keyToDate = k => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+const todayKey = () => dayKey(new Date());
+const currentKey = () => S.selected || todayKey();
+const isTodaySelected = () => currentKey() === todayKey();
+function dayName(k, long){
+  const d = keyToDate(k), diff = Math.round((keyToDate(todayKey()) - d) / 86400000);
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Yesterday";
+  return d.toLocaleDateString([], long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric", month: "short" });
+}
+const dayPhrase = () => isTodaySelected() ? "today" : "on " + dayName(currentKey(), true).replace(/^Yesterday$/, "yesterday");
+function validPastKey(k){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) return false;
+  const diff = Math.round((keyToDate(todayKey()) - keyToDate(k)) / 86400000);
+  return diff >= 1 && diff <= DAYS_BACK;
+}
+function renderDays(){
+  const keys = []; for (let i = 0; i <= DAYS_BACK; i++){ const d = new Date(); d.setDate(d.getDate() - i); keys.push(dayKey(d)); }
+  $("#days").innerHTML = keys.map(k => `<a href="#${k === todayKey() ? "today" : k}" class="${k === currentKey() ? "on" : ""}">${esc(dayName(k))}</a>`).join("");
+  $("#day-word").textContent = isTodaySelected() ? "Today's worst blunders" : `Worst blunders ${dayPhrase()}`;
+}
+// A finished past day never changes, so its results are saved in this browser and shown instantly next time.
+const savedDayKey = k => "bw-day-" + k;
+function saveDay(k){
+  const lite = g => ({ key: g.key, white: g.white, black: g.black, wTitle: g.wTitle, bTitle: g.bTitle, wElo: g.wElo, bElo: g.bElo, result: g.result, url: g.url, tour: g.tour, round: g.round, live: false });
+  store.set(savedDayKey(k), {
+    stats: S.stats,
+    results: [...S.results.values()].map(r => ({ ...r, g: lite(r.g) })),
+    rounds: S.rounds.map(R => ({ tour: { name: R.tour.name }, round: { name: R.round.name, url: R.round.url, finished: true }, nGames: R.nGames, nTitled: R.nTitled, nLive: R.nLive, error: R.error }))
+  });
+  // keep only the saved days that are still within the day buttons
+  try { for (let i = localStorage.length - 1; i >= 0; i--){ const n = localStorage.key(i); if (n && n.startsWith("bw-day-") && !validPastKey(n.slice(7))) localStorage.removeItem(n); } } catch {}
+}
+function selectDay(k, force){
+  const next = k && validPastKey(k) ? k : null;
+  if (!force && next === S.selected && S.day != null) return;
+  S.runId++; pool.cancel(); S.scanning = false;
+  S.selected = next; S.day = null;
+  S.results.clear(); S.pgnCache.clear(); S.analysed.clear(); S.rounds = []; S.stats = { games: 0, positions: 0 };
+  setProg(0); renderDays(); renderEvents(); render();
+  scan();
+}
+
 async function scan(){
   if (S.scanning) return;
   S.scanning = true; const runId = ++S.runId;
-  const now = new Date(), dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), dayEnd = dayStart + 86400000;
+  if (S.selected && !validPastKey(S.selected)) S.selected = null;   // e.g. a day that has scrolled out of the list
+  const key = currentKey(), isToday = isTodaySelected();
+  const dayStart = keyToDate(key).getTime(), dayEnd = dayStart + 86400000;
   if (S.day !== dayStart){ S.results.clear(); S.pgnCache.clear(); S.analysed.clear(); S.day = dayStart; }   // new day: start fresh; otherwise keep showing results while refreshing
+  renderDays();
+  if (!isToday){
+    const saved = store.get(savedDayKey(key), null);
+    if (saved && saved.results){
+      S.results = new Map(saved.results.map(r => [r.id, r])); S.stats = saved.stats || { games: 0, positions: 0 };
+      S.rounds = saved.rounds || []; renderEvents(); render(); setProg(1);
+      setStatus(`Saved results for ${dayName(key, true)}: ${S.stats.games} games were analysed.`);
+      S.scanning = false; return;
+    }
+  }
   S.stats = { games: 0, positions: 0 }; render();
   try {
     if (typeof Chess === "undefined") throw new Error("chess.js did not load — check your internet connection.");
-    setStatus("Loading today's broadcasts from Lichess…"); setProg(0);
-    const all = await loadRounds(dayStart, dayEnd, true);
+    setStatus(`Loading broadcasts ${dayPhrase()} from Lichess…`); setProg(0);
+    const all = await loadRounds(dayStart, dayEnd, isToday);
     // "Serious" games: classical first; if no classical rounds today, fall back to rapid. Blitz is never included.
     let rounds = all.filter(r => tcAllowed(r.tour, "classical"));
     if (!rounds.length) rounds = all.filter(r => tcAllowed(r.tour, "rapid"));
     S.rounds = rounds.map(r => ({ ...r, nGames: null, nTitled: null }));
     renderEvents();
-    if (!rounds.length){ setStatus(`No classical or rapid broadcast rounds on Lichess yet today. Checking again every 5 minutes.`); return; }
+    if (!rounds.length){ setStatus(isToday ? `No classical or rapid broadcast rounds on Lichess yet today. Checking again every 5 minutes.` : `No classical or rapid broadcast rounds found ${dayPhrase()}. Lichess's lists may no longer include tournaments that have finished since.`); return; }
 
     setStatus("Loading Stockfish…");
     await pool.init(Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1)));
@@ -582,12 +649,13 @@ async function scan(){
         games.push(g); S.stats.games = games.length; render();
       }
     }
-    if (!games.length){ setStatus("No finished games with GMs or IMs yet today. Checking again every 5 minutes."); return; }
+    if (!games.length){ setStatus(isToday ? "No finished games with GMs, IMs, WGMs or WIMs yet today. Checking again every 5 minutes." : `No finished games with GMs, IMs, WGMs or WIMs ${dayPhrase()}.`); if (!isToday) saveDay(key); return; }
     setProg(1);
     const keys = new Set(games.map(g => g.key));
     for (const [id, r] of S.results) if (!keys.has(r.g.key)) S.results.delete(id);
     render();
-    setStatus(`Up to date — ${games.length} games analysed at ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. Next check in 5 minutes.`);
+    if (isToday) setStatus(`Up to date — ${games.length} games analysed at ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}. Next check in 5 minutes.`);
+    else { saveDay(key); setStatus(`Done — ${games.length} games ${dayPhrase()} analysed. Saved in this browser, so this day opens instantly next time.`); }
   } catch (e){
     if (String(e && e.message) !== "cancelled"){ console.error(e); setStatus(`<span class="err">${esc(e.message || e)}</span> — retrying in 5 minutes.`, true); }
   } finally {
@@ -646,7 +714,7 @@ function render(){
     <div>Positions<b>${S.stats.positions.toLocaleString()}</b></div>
 ` : "";
   if (!list.length){
-    $("#results").innerHTML = `<div class="empty">${S.stats.games && !S.scanning ? "No blunders by GMs or IMs in today's finished games yet. Games are added as they finish." : "Scanning today's finished games… blunders appear here as they are found."}</div>`;
+    $("#results").innerHTML = `<div class="empty">${S.stats.games && !S.scanning ? (isTodaySelected() ? "No blunders by GMs, IMs, WGMs or WIMs in today's finished games yet. Games are added as they finish." : `No blunders by GMs, IMs, WGMs or WIMs ${dayPhrase()}.`) : `Scanning ${isTodaySelected() ? "today's" : "the"} finished games${isTodaySelected() ? "" : " " + dayPhrase()}… blunders appear here as they are found.`}</div>`;
     return;
   }
   $("#results").innerHTML = list.map((r, k) => {
@@ -677,7 +745,7 @@ function renderEvents(){
   if (!S.rounds.length){ $("#events").innerHTML = `<div class="ev-item"><div>No rounds for this date.</div></div>`; return; }
   $("#events").innerHTML = S.rounds.map(R => {
     const st = R.round.ongoing ? "live" : R.round.finished ? "finished" : "scheduled";
-    const cnt = R.error ? "could not load" : R.nGames == null ? "…" : `${R.nTitled} finished GM/IM game${R.nTitled === 1 ? "" : "s"}${R.nLive ? ` · ${R.nLive} still playing` : ""}`;
+    const cnt = R.error ? "could not load" : R.nGames == null ? "…" : `${R.nTitled} finished titled game${R.nTitled === 1 ? "" : "s"}${R.nLive ? ` · ${R.nLive} still playing` : ""}`;
     return `<div class="ev-item"><a href="${esc(R.round.url || API + "/broadcast")}" target="_blank" rel="noopener">${esc(R.tour.name)}</a>
       <div>${esc(R.round.name)} · ${st}</div><div>${cnt}</div></div>`;
   }).join("");
@@ -686,8 +754,12 @@ function renderEvents(){
 /* ---------------- wiring ---------------- */
 function init(){
   Cache.load();
+  const h = location.hash.slice(1);
+  S.selected = validPastKey(h) ? h : null;
+  window.addEventListener("hashchange", () => selectDay(location.hash.slice(1)));
   scan();
-  setInterval(() => { if (!S.scanning) scan(); }, REFRESH_MS);
+  setInterval(() => { if (!S.scanning && isTodaySelected()) scan(); }, REFRESH_MS);   // past days don't change
+  setInterval(() => { if (!S.selected && S.day != null && keyToDate(todayKey()).getTime() !== S.day) selectDay(null, true); }, 60 * 1000);   // midnight: move on to the new day
 }
 init();
 </script>

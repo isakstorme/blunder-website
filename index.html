@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blunder King — today's worst blunders in Lichess broadcasts</title>
-<meta name="description" content="Today's worst blunders by GMs and IMs in finished classical games broadcast on Lichess.">
+<meta name="description" content="Today's worst blunders by GMs, IMs, WGMs and WIMs in finished classical games broadcast on Lichess.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -121,7 +121,7 @@
 <div class="wrap">
   <header>
     <h1>Blunder <em>King</em></h1>
-    <p class="sub">Today's worst blunders by GMs and IMs in finished classical games broadcast on Lichess, worst first. A move only counts if the player was no more than 1 pawn worse before it and is no longer winning after it.</p>
+    <p class="sub">Today's worst blunders by GMs, IMs, WGMs and WIMs in finished classical games broadcast on Lichess, worst first. A move only counts if the player was no more than 1 pawn worse before it and is no longer winning after it.</p>
     <span class="by-lichess">Game data from <a href="https://lichess.org/broadcast">Lichess.org</a> broadcasts</span>
   </header>
 
@@ -232,7 +232,7 @@ function render(d){
     <div>Games analysed<b>${d.gamesAnalysed || 0}</b></div>
     <div>Tournaments<b>${(d.tournaments || []).length}</b></div>`;
   $("#results").innerHTML = list.length ? list.map(card).join("")
-    : `<div class="empty">${d.gamesAnalysed ? "No blunders by GMs or IMs in today's finished games so far." : "No finished games with GMs or IMs yet today."} Check back later: games are added as they finish.</div>`;
+    : `<div class="empty">${d.gamesAnalysed ? "No blunders by GMs, IMs, WGMs or WIMs in today's finished games so far." : "No finished games with GMs, IMs, WGMs or WIMs yet today."} Check back later: games are added as they finish.</div>`;
 
   const T = d.tournaments || [];
   $("#tours").hidden = !T.length;
@@ -241,7 +241,7 @@ function render(d){
     const fin = t.rounds.reduce((s, r) => s + (r.finishedGames || 0), 0), live = t.rounds.reduce((s, r) => s + (r.liveGames || 0), 0);
     return `<div class="ev-item"><a href="${esc(t.url || "https://lichess.org/broadcast")}" target="_blank" rel="noopener">${esc(t.name)}</a>
       <div>${t.rounds.map(r => `<a class="rnd" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>`).join(" · ")}</div>
-      <div>${fin} finished GM/IM game${fin === 1 ? "" : "s"}${live ? ` · ${live} still playing` : ""}</div></div>`;
+      <div>${fin} finished titled game${fin === 1 ? "" : "s"}${live ? ` · ${live} still playing` : ""}</div></div>`;
   }).join("");
   const ver = ((d.engine && d.engine.name) || "").match(/Stockfish\s+([\w.]+)/);
   $("#sf-version").textContent = ver ? " " + ver[1] : "";
@@ -250,15 +250,22 @@ function render(d){
 async function load(){
   try {
     const r = await fetch("data/latest.json?t=" + Date.now(), { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status === 404 ? "No results yet: the first analysis run hasn't happened." : `Could not load results (${r.status}).`);
+    if (r.status === 404){
+      $("#status").textContent = "No results yet.";
+      $("#results").innerHTML = `<div class="empty">No results yet: the analysis hasn't run, or hasn't finished its first run. Run <code>bash run.sh</code> in the site's folder; this page picks up the results when it's done.</div>`;
+      return;
+    }
+    if (!r.ok) throw new Error(`Could not load results (${r.status}).`);
     render(await r.json());
   } catch (e){
     $("#status").innerHTML = `<span class="err">${esc(e.message || "Could not load results.")}</span>`;
-    $("#results").innerHTML = `<div class="empty">The results file couldn't be loaded. If you opened this page straight from disk, serve the folder instead (for example <code>python3 -m http.server</code>).</div>`;
+    $("#results").innerHTML = location.protocol === "file:"
+      ? `<div class="empty">This page was opened straight from disk, so it can't load its results. Serve the folder instead, for example with <code>bash run.sh</code> or <code>python3 -m http.server</code>.</div>`
+      : `<div class="empty">The results couldn't be loaded. Try again in a moment.</div>`;
   }
 }
 load();
-setInterval(load, 10 * 60 * 1000);   // pick up new results without reloading
+setInterval(load, 60 * 1000);   // pick up new results without reloading
 </script>
 </body>
 </html>

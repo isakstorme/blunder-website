@@ -1,20 +1,54 @@
 # Blunder King
 
-Today's worst blunders by GMs and IMs in finished classical games broadcast on Lichess.
+Today's worst blunders by GMs, IMs, WGMs and WIMs in finished classical games broadcast on Lichess.
 
-A script on a server analyses the day's games with Stockfish every couple of hours and saves the results to `data/latest.json`. The website (`index.html`) only displays that file, so it loads instantly and does no chess analysis in the visitor's browser.
+There are two ways to run it:
+
+| | Option 1: Standalone | Option 2: Server + client |
+|---|---|---|
+| Where the analysis runs | In your own browser (Stockfish compiled to WebAssembly) | On a server or your computer (native Stockfish, much stronger) |
+| What you need | A browser and Python 3 | Node.js 18+ and Python 3 locally, or a GitHub repository / VPS |
+| Start it | `bash standalone/start.sh` | `bash run.sh` locally, or host it (see below) |
+| Good for | Using it yourself, no setup | A public website that loads instantly for every visitor |
+| Extras | Can look back up to 6 days | Archive of every day in `data/days/` |
 
 ```
-index.html                    the website: shows data/latest.json
-live.html                     the older version that analyses in your own browser (handy locally)
-server/analyze.mjs            the analysis run (Node.js + native Stockfish)
+standalone/index.html         OPTION 1: the whole app in one page (downloads games, analyses them in the browser)
+standalone/start.sh           serves that page on http://localhost:8001
+
+index.html                    OPTION 2, client: the website, shows data/latest.json
+server/analyze.mjs            OPTION 2, server: the analysis run (Node.js + native Stockfish)
 server/core.mjs               all the chess rules: reading games, what counts as a blunder, transmission-error flags
 server/uci.mjs                talks to the Stockfish program
-.github/workflows/update.yml  runs the analysis every 2 hours on GitHub and saves the results
+run.sh                        one command to set up, analyse and serve Option 2 on your own computer
+deploy/update.yml             GitHub workflow: runs the analysis every 2 hours and saves the results
 data/latest.json              today's results (written by the script)
 data/days/<date>.json         one archive file per day
 data/state/<date>.json        progress, so each run only analyses newly finished games
 ```
+
+# Option 1: Standalone
+
+```bash
+bash standalone/start.sh       # opens http://localhost:8001
+```
+
+The page downloads today's broadcasts from Lichess and analyses them with Stockfish in your browser. Blunders appear as they are found, and it checks for newly finished games every 5 minutes while the tab is open. Results for past days are saved in your browser, so they open instantly the next time.
+
+`start.sh` only serves the page on your own computer; any static web server works too. The page loads chess.js and Stockfish from public CDNs, so it needs an internet connection.
+
+# Option 2: Server + client
+
+The server part analyses the day's games with Stockfish every couple of hours and saves the results to `data/latest.json`. The website (`index.html`) only displays that file, so it loads instantly and does no chess analysis in the visitor's browser.
+
+## Running it on your own computer
+
+```bash
+bash run.sh            # analyse today's games once, then serve the site at http://localhost:8000
+bash run.sh --watch    # keep running: re-analyse every 2 hours (stop with Ctrl+C)
+```
+
+The first time, `run.sh` installs `chess.js` and downloads the latest official Stockfish into `stockfish/`. It only needs Node.js 18+ and Python 3. Add settings in front of the command, for example `MAX_MINUTES=15 bash run.sh` for a short first try.
 
 ## Hosting it free on GitHub
 
@@ -45,15 +79,9 @@ cd ~/blundersite && npm install
 
 Then serve the folder with any web server (nginx, Caddy, or `python3 -m http.server` for testing).
 
-## Running it on your own computer
+# Which games and moves count
 
-```bash
-npm install
-STOCKFISH_PATH=/path/to/stockfish node server/analyze.mjs
-python3 -m http.server 8000      # then open http://localhost:8000
-```
-
-## Which games and moves count
+Both options use the same rules. The standalone page searches less deeply than the server, so its evaluations are a little rougher.
 
 1. **Broadcasts.** The official Lichess broadcasts that started today, or are live now.
    - "Today" uses the `TZ` time zone, which the workflow sets to Europe/Stockholm.
@@ -61,8 +89,8 @@ python3 -m http.server 8000      # then open http://localhost:8000
 2. **Serious games only.** Classical games only. If there are none today, rapid games are used instead. Blitz and armageddon are never included.
 3. **Finished games only.** Only games with a result (`1-0`, `0-1` or `1/2-1/2`) are analysed. In live games, the electronic board sometimes sends wrong moves that Lichess corrects later.
    - Only the main line of each game is read: side lines in brackets `( … )`, comments `{ … }` and annotations are skipped.
-   - At least one of the players must be a GM or an IM.
-4. **The blunder rule.** A move by a GM or IM counts as a blunder when all of these hold:
+   - At least one of the players must be a GM, IM, WGM or WIM.
+4. **The blunder rule.** A move by a GM, IM, WGM or WIM counts as a blunder when all of these hold:
    - It loses at least 0.30 of the player's *winning chances* (`BLUNDER_WC`). This is the scale Lichess uses for its `??` marks: `wc = 2 / (1 + exp(-0.00368208 * cp)) - 1`, with cp capped at ±1000 and mate counted as ±1.
    - Before the move, the player was at most 1 pawn worse (`MAX_WORSE_BEFORE`, −1.00).
    - After the move, the player is no longer winning: below +1.00 (`STILL_WINNING`). So +6 → +3 doesn't count, but +3 → +0.5 and +3 → −3 do.
@@ -88,7 +116,7 @@ The script follows the [Lichess API](https://lichess.org/api) rules:
 
 A run makes about 3 requests plus one per round that is still in progress. Finished rounds whose games have all been analysed aren't downloaded again.
 
-## Settings (environment variables)
+## Server settings (Option 2, environment variables)
 
 | Variable | Default | Meaning |
 |---|---|---|

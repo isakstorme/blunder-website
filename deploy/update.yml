@@ -31,11 +31,25 @@ jobs:
 
       - name: Install Stockfish (latest official release)
         run: |
-          curl -sSfL -o sf.tar https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-ubuntu-x86-64-avx2.tar
-          tar -xf sf.tar
-          SF="$(find stockfish -maxdepth 2 -type f -name 'stockfish-ubuntu-x86-64-avx2' | head -n1)"
+          # Ask GitHub for the latest release's files: Stockfish 19+ ships one universal binary,
+          # older releases one build per CPU type (avx2 suits these runners).
+          URL="$(curl -fsSL -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/official-stockfish/Stockfish/releases/latest | python3 -c '
+          import json, sys
+          urls = [a["browser_download_url"] for a in json.load(sys.stdin).get("assets", [])]
+          linux = [u for u in urls if ("linux" in u.lower() or "ubuntu" in u.lower()) and "x86-64" in u and u.endswith((".tar", ".tar.gz", ".tgz"))]
+          special = ("avx512", "vnni", "bmi2", "sse41", "avxvnni", "avx2")
+          pick = [u for u in linux if "universal" in u] + [u for u in linux if "avx2" in u and "512" not in u] + [u for u in linux if not any(k in u for k in special)] + linux
+          print(pick[0] if pick else "")
+          ')"
+          echo "Downloading $URL"
+          test -n "$URL"
+          ARCHIVE=sf.tar; case "$URL" in *.gz|*.tgz) ARCHIVE=sf.tar.gz ;; esac
+          curl -fsSL -o "$ARCHIVE" "$URL"
+          mkdir -p stockfish && tar -xf "$ARCHIVE" -C stockfish
+          SF="$(find stockfish -maxdepth 4 -type f -name 'stockfish*' ! -name '*.*' -printf '%s %p\n' | sort -rn | head -n1 | cut -d' ' -f2-)"
+          test -n "$SF"
           chmod +x "$SF"
-          "$SF" <<< "quit" > sf-version.txt
+          "$SF" <<< "quit" > sf-version.txt || true
           head -n1 sf-version.txt
           echo "STOCKFISH_PATH=$PWD/$SF" >> "$GITHUB_ENV"
 
