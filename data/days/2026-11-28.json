@@ -1,0 +1,76 @@
+{
+ "date": "2026-11-28",
+ "generatedAt": "2026-11-28T00:10:38.073Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "2026 US Masters",
+   "url": "https://lichess.org/broadcast/2026-us-masters/dWMJHLju",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/2026-us-masters/round-5/91S5Lk4G",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC GPU Competition 1",
+   "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/3zK2lIK5",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-1/Venj6cA4",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "FMCA Fall Championship 2026",
+   "url": "https://lichess.org/broadcast/fmca-fall-championship-2026/3xCAwTtg",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/fmca-fall-championship-2026/round-1/bdx3vrh2",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
