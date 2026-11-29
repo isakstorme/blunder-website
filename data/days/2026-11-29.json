@@ -1,0 +1,124 @@
+{
+ "date": "2026-11-29",
+ "generatedAt": "2026-11-29T02:00:00.272Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "Juegos ON CONADE 2026-2027 | Etapa Eliminatoria de Hermosillo",
+   "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/b6KYJgn7",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/round-3/vCuM0tsB",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "PSC - NCFP Selection National Chess Championship Semi Finals - Women's Division",
+   "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/yh82GBDD",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/round-3/ArFwM0Ga",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "PSC - NCFP Selection National Chess Championship Semi Finals - Men's Division",
+   "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/bJQO5K4e",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/round-3/OFKTDHQ0",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "IX Festival Internazionale Città di Asti 2026",
+   "url": "https://lichess.org/broadcast/ix-festival-internazionale-citta-di-asti-2026/HCiKs12c",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/ix-festival-internazionale-citta-di-asti-2026/round-4/tkh1gv94",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC GPU Competition 1",
+   "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/3zK2lIK5",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-6/diJte0sx",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "1st SCC Standard OPEN",
+   "url": "https://lichess.org/broadcast/1st-scc-standard-open/Bl4zXcxI",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/1st-scc-standard-open/round-3/kypv42Og",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
