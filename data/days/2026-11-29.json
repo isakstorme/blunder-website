@@ -1,6 +1,6 @@
 {
  "date": "2026-11-29",
- "generatedAt": "2026-11-29T02:00:00.272Z",
+ "generatedAt": "2026-11-29T14:56:54.412Z",
  "timeZone": "Europe/Stockholm",
  "timeControl": "classical",
  "complete": false,
@@ -23,14 +23,14 @@
  },
  "tournaments": [
   {
-   "name": "Juegos ON CONADE 2026-2027 | Etapa Eliminatoria de Hermosillo",
-   "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/b6KYJgn7",
-   "tier": 3,
+   "name": "FIDE World Chess Championship 2026",
+   "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+   "tier": 5,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 3",
-     "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/round-3/vCuM0tsB",
+     "name": "Game 5",
+     "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW",
      "status": "live",
      "finishedGames": 0,
      "liveGames": 0,
@@ -39,14 +39,14 @@
    ]
   },
   {
-   "name": "PSC - NCFP Selection National Chess Championship Semi Finals - Women's Division",
-   "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/yh82GBDD",
-   "tier": 3,
+   "name": "German Women's Bundesliga 2026/27 (1. Frauenbundesliga)",
+   "url": "https://lichess.org/broadcast/german-womens-bundesliga-202627-1-frauenbundesliga/XoBds6h9",
+   "tier": 4,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 3",
-     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/round-3/ArFwM0Ga",
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/german-womens-bundesliga-202627-1-frauenbundesliga/round-4/Tt2p2GtL",
      "status": "live",
      "finishedGames": 0,
      "liveGames": 0,
@@ -55,15 +55,183 @@
    ]
   },
   {
-   "name": "PSC - NCFP Selection National Chess Championship Semi Finals - Men's Division",
-   "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/bJQO5K4e",
+   "name": "5th International President Cup Uzbekistan 2026 | Open B",
+   "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-b/XNpQAYRq",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-b/round-2/VA7PH0N5",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "5th International President Cup Uzbekistan 2026 | Open A",
+   "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-a/uevzJWrB",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-a/round-2/r6THAbrj",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "5th International President Cup Uzbekistan 2026 | Masters",
+   "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-2/texmSJLs",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 Chinese Chess League Division A | Finals",
+   "url": "https://lichess.org/broadcast/2026-chinese-chess-league-division-a-finals/TemMv6c8",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Finals | Game 1",
+     "url": "https://lichess.org/broadcast/2026-chinese-chess-league-division-a-finals/final-game-1/K6jR1zks",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "1. Frauenbundesliga Austria 2026/2027",
+   "url": "https://lichess.org/broadcast/1-frauenbundesliga-austria-20262027/wVE2Fg9a",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/1-frauenbundesliga-austria-20262027/round-4/PvLIE02O",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "1. Bundesliga Austria 2026/2027",
+   "url": "https://lichess.org/broadcast/1-bundesliga-austria-20262027/IjDgZVUR",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/1-bundesliga-austria-20262027/round-5/zaZ3xqaD",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "35. ekipno prvenstvo Hrvatske 2026 (Croatian Team Championship) - 1. A HŠL",
+   "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/EkpniHMl",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/round-9/w5MIG2OT",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "XIII Mikołajkowy Turniej w Markach",
+   "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/bJ2Td8Zd",
    "tier": 3,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 3",
-     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/round-3/OFKTDHQ0",
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-7/HYDcOdvm",
      "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-4/AyjPxsOl",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-5/s5mAw9xl",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-6/yZA9DEwO",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Karen Open Chess Championship Grand Prix Circuit - Open",
+   "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/GHbcndrY",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/round-6/XFrjPazA",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/round-4/TJMWCTT1",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/round-5/S2gts1q4",
+     "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
@@ -83,6 +251,14 @@
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
+    },
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/ix-festival-internazionale-citta-di-asti-2026/round-5/YUViXWSB",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
     }
    ]
   },
@@ -93,8 +269,40 @@
    "timeControl": "standard",
    "rounds": [
     {
+     "name": "Round 8",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-8/hSK283T1",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
      "name": "Round 6",
      "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-6/diJte0sx",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-7/pazY68Ff",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Bulgarian Women's Individual Championship 2026",
+   "url": "https://lichess.org/broadcast/bulgarian-womens-individual-championship-2026/GKNIiSLX",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/bulgarian-womens-individual-championship-2026/round-6/SJYANbFJ",
      "status": "live",
      "finishedGames": 0,
      "liveGames": 0,
@@ -103,15 +311,167 @@
    ]
   },
   {
-   "name": "1st SCC Standard OPEN",
-   "url": "https://lichess.org/broadcast/1st-scc-standard-open/Bl4zXcxI",
+   "name": "Funchal Chess Open 2026",
+   "url": "https://lichess.org/broadcast/funchal-chess-open-2026/4bprqm4C",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/funchal-chess-open-2026/round-5/ru6VAUnw",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Bergen Grand Prix 2026",
+   "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/vUd6novy",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/round-6/c7bpfz8K",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/round-5/kw0u5IZv",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Juegos ON CONADE 2026-2027 | Etapa Eliminatoria de Hermosillo",
+   "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/b6KYJgn7",
    "tier": 3,
    "timeControl": "standard",
    "rounds": [
     {
      "name": "Round 3",
-     "url": "https://lichess.org/broadcast/1st-scc-standard-open/round-3/kypv42Og",
-     "status": "live",
+     "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/round-3/vCuM0tsB",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "PSC - NCFP Selection National Chess Championship Semi Finals - Women's Division",
+   "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/yh82GBDD",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/round-3/ArFwM0Ga",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/round-4/sQYCRyTL",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-womens-division/round-5/GHGf8z4S",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "PSC - NCFP Selection National Chess Championship Semi Finals - Men's Division",
+   "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/bJQO5K4e",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/round-3/OFKTDHQ0",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/round-4/dlUqmcyx",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/psc-ncfp-selection-national-chess-championship-semi-finals-mens-division/round-5/0MOqaNPO",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Fridrik Olafsson Memorial 2026",
+   "url": "https://lichess.org/broadcast/fridrik-olafsson-memorial-2026/6bhIRkPt",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/fridrik-olafsson-memorial-2026/round-9/Vw9SF7m0",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Greek Youth Team Championship 2026",
+   "url": "https://lichess.org/broadcast/greek-youth-team-championship-2026/4flTL4VV",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/greek-youth-team-championship-2026/round-6/KNjAgEUK",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Asian Amateur Chess Championships 2026 | Standard | Open U2300",
+   "url": "https://lichess.org/broadcast/asian-amateur-chess-championships-2026-standard-open-u2300/nHBmwylg",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/asian-amateur-chess-championships-2026-standard-open-u2300/round-9/rl6lyZnc",
+     "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
