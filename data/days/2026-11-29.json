@@ -1,6 +1,6 @@
 {
  "date": "2026-11-29",
- "generatedAt": "2026-11-29T14:56:54.412Z",
+ "generatedAt": "2026-11-29T22:54:16.624Z",
  "timeZone": "Europe/Stockholm",
  "timeControl": "classical",
  "complete": false,
@@ -23,6 +23,54 @@
  },
  "tournaments": [
   {
+   "name": "London Chess Classic 2026: Swiss",
+   "url": "https://lichess.org/broadcast/london-chess-classic-2026-swiss/2E2GEqyC",
+   "tier": 5,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/london-chess-classic-2026-swiss/round-4/Kj0dRKtO",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "London Chess Classic 2026: Challengers",
+   "url": "https://lichess.org/broadcast/london-chess-classic-2026-challengers/E3UBW87f",
+   "tier": 5,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/london-chess-classic-2026-challengers/round-5/VvbLkpQ1",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "London Chess Classic 2026: Masters",
+   "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/wCiCBmw1",
+   "tier": 5,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/london-chess-classic-2026-masters/round-5/SLS3hf5p",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
    "name": "FIDE World Chess Championship 2026",
    "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
    "tier": 5,
@@ -31,7 +79,7 @@
     {
      "name": "Game 5",
      "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-5/ueVpeXxW",
-     "status": "live",
+     "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
@@ -39,15 +87,23 @@
    ]
   },
   {
-   "name": "German Women's Bundesliga 2026/27 (1. Frauenbundesliga)",
-   "url": "https://lichess.org/broadcast/german-womens-bundesliga-202627-1-frauenbundesliga/XoBds6h9",
+   "name": "2026 US Masters",
+   "url": "https://lichess.org/broadcast/2026-us-masters/dWMJHLju",
    "tier": 4,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 4",
-     "url": "https://lichess.org/broadcast/german-womens-bundesliga-202627-1-frauenbundesliga/round-4/Tt2p2GtL",
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/2026-us-masters/round-9/YF2EnLnU",
      "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 8",
+     "url": "https://lichess.org/broadcast/2026-us-masters/round-8/ipaPII67",
+     "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
@@ -151,6 +207,22 @@
    ]
   },
   {
+   "name": "German Women's Bundesliga 2026/27 (1. Frauenbundesliga)",
+   "url": "https://lichess.org/broadcast/german-womens-bundesliga-202627-1-frauenbundesliga/XoBds6h9",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/german-womens-bundesliga-202627-1-frauenbundesliga/round-4/Tt2p2GtL",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
    "name": "35. ekipno prvenstvo Hrvatske 2026 (Croatian Team Championship) - 1. A HŠL",
    "url": "https://lichess.org/broadcast/35-ekipno-prvenstvo-hrvatske-2026-croatian-team-championship-1-a-hsl/EkpniHMl",
    "tier": 4,
@@ -167,70 +239,30 @@
    ]
   },
   {
-   "name": "XIII Mikołajkowy Turniej w Markach",
-   "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/bJ2Td8Zd",
+   "name": "Juegos ON CONADE 2026-2027 | Etapa Eliminatoria de Hermosillo",
+   "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/b6KYJgn7",
    "tier": 3,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 7",
-     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-7/HYDcOdvm",
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/round-5/qSPaZscf",
      "status": "live",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
     },
     {
-     "name": "Round 4",
-     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-4/AyjPxsOl",
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/round-3/vCuM0tsB",
      "status": "finished",
-     "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
-    },
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-5/s5mAw9xl",
-     "status": "finished",
-     "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
-    },
-    {
-     "name": "Round 6",
-     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-6/yZA9DEwO",
-     "status": "finished",
-     "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
-    }
-   ]
-  },
-  {
-   "name": "Karen Open Chess Championship Grand Prix Circuit - Open",
-   "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/GHbcndrY",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 6",
-     "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/round-6/XFrjPazA",
-     "status": "live",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
     },
     {
      "name": "Round 4",
-     "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/round-4/TJMWCTT1",
-     "status": "finished",
-     "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
-    },
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/round-5/S2gts1q4",
+     "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/round-4/snvyH1kB",
      "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
@@ -245,17 +277,17 @@
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 4",
-     "url": "https://lichess.org/broadcast/ix-festival-internazionale-citta-di-asti-2026/round-4/tkh1gv94",
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/ix-festival-internazionale-citta-di-asti-2026/round-5/YUViXWSB",
      "status": "live",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
     },
     {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/ix-festival-internazionale-citta-di-asti-2026/round-5/YUViXWSB",
-     "status": "live",
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/ix-festival-internazionale-citta-di-asti-2026/round-4/tkh1gv94",
+     "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
@@ -269,8 +301,8 @@
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 8",
-     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-8/hSK283T1",
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-9/pQBBAgJB",
      "status": "live",
      "finishedGames": 0,
      "liveGames": 0,
@@ -291,58 +323,10 @@
      "finishedGames": 0,
      "liveGames": 0,
      "pending": true
-    }
-   ]
-  },
-  {
-   "name": "Bulgarian Women's Individual Championship 2026",
-   "url": "https://lichess.org/broadcast/bulgarian-womens-individual-championship-2026/GKNIiSLX",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 6",
-     "url": "https://lichess.org/broadcast/bulgarian-womens-individual-championship-2026/round-6/SJYANbFJ",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
-    }
-   ]
-  },
-  {
-   "name": "Funchal Chess Open 2026",
-   "url": "https://lichess.org/broadcast/funchal-chess-open-2026/4bprqm4C",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/funchal-chess-open-2026/round-5/ru6VAUnw",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
-    }
-   ]
-  },
-  {
-   "name": "Bergen Grand Prix 2026",
-   "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/vUd6novy",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 6",
-     "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/round-6/c7bpfz8K",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
     },
     {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/round-5/kw0u5IZv",
+     "name": "Round 8",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-8/hSK283T1",
      "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
@@ -351,14 +335,38 @@
    ]
   },
   {
-   "name": "Juegos ON CONADE 2026-2027 | Etapa Eliminatoria de Hermosillo",
-   "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/b6KYJgn7",
+   "name": "FMCA Fall Championship 2026",
+   "url": "https://lichess.org/broadcast/fmca-fall-championship-2026/3xCAwTtg",
    "tier": 3,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 3",
-     "url": "https://lichess.org/broadcast/juegos-on-conade-2026-2027-etapa-eliminatoria-de-hermosillo/round-3/vCuM0tsB",
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/fmca-fall-championship-2026/round-5/tiSjaP0o",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/fmca-fall-championship-2026/round-4/gEA59nzs",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "CD Porto 2026-27",
+   "url": "https://lichess.org/broadcast/cd-porto-2026-27/88DNMmf6",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/cd-porto-2026-27/round-4/SsInxnST",
      "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
@@ -431,14 +439,166 @@
    ]
   },
   {
-   "name": "Fridrik Olafsson Memorial 2026",
-   "url": "https://lichess.org/broadcast/fridrik-olafsson-memorial-2026/6bhIRkPt",
+   "name": "Bulgarian Women's Individual Championship 2026",
+   "url": "https://lichess.org/broadcast/bulgarian-womens-individual-championship-2026/GKNIiSLX",
    "tier": 3,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 9",
-     "url": "https://lichess.org/broadcast/fridrik-olafsson-memorial-2026/round-9/Vw9SF7m0",
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/bulgarian-womens-individual-championship-2026/round-6/SJYANbFJ",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Funchal Chess Open 2026",
+   "url": "https://lichess.org/broadcast/funchal-chess-open-2026/4bprqm4C",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/funchal-chess-open-2026/round-5/ru6VAUnw",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/funchal-chess-open-2026/round-6/c7YlwTJe",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Campeonato Nacional por Equipos Modalidad Standard 2026",
+   "url": "https://lichess.org/broadcast/campeonato-nacional-por-equipos-modalidad-standard-2026/ZFYNtik1",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/campeonato-nacional-por-equipos-modalidad-standard-2026/round-5/KUuL6rs8",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Group B - U2000",
+   "url": "https://lichess.org/broadcast/group-b-u2000/gm1BydKM",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/group-b-u2000/round-2/TD99qyLU",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/group-b-u2000/round-3/Uvb7OtN7",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Group A - Open",
+   "url": "https://lichess.org/broadcast/group-a-open/rs7zxTby",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/group-a-open/round-2/4d9cTlKg",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/group-a-open/round-3/kopzskNB",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Copa Campeones Hotel Estancia Cerro Guido - Torres del Paine",
+   "url": "https://lichess.org/broadcast/copa-campeones-hotel-estancia-cerro-guido-torres-del-paine/LY3YKOj4",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/copa-campeones-hotel-estancia-cerro-guido-torres-del-paine/round-7/HxWYUSHC",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "XIII Mikołajkowy Turniej w Markach",
+   "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/bJ2Td8Zd",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/xiii-mikoajkowy-turniej-w-markach/round-7/HYDcOdvm",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Karen Open Chess Championship Grand Prix Circuit - Open",
+   "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/GHbcndrY",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/karen-open-chess-championship-grand-prix-circuit-open/round-6/XFrjPazA",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Bergen Grand Prix 2026",
+   "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/vUd6novy",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/bergen-grand-prix-2026/round-6/c7bpfz8K",
      "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
@@ -455,6 +615,22 @@
     {
      "name": "Round 6",
      "url": "https://lichess.org/broadcast/greek-youth-team-championship-2026/round-6/KNjAgEUK",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Fridrik Olafsson Memorial 2026",
+   "url": "https://lichess.org/broadcast/fridrik-olafsson-memorial-2026/6bhIRkPt",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/fridrik-olafsson-memorial-2026/round-9/Vw9SF7m0",
      "status": "finished",
      "finishedGames": 0,
      "liveGames": 0,
