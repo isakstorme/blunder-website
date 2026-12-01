@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-01",
+ "generatedAt": "2026-12-01T00:08:28.475Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "XXII Juegos Deportivos Nacionales Juveniles Venezuela 2026 | Clásico Absoluto",
+   "url": "https://lichess.org/broadcast/xxii-juegos-deportivos-nacionales-juveniles-venezuela-2026-clasico-absoluto/jLp6GEpz",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/xxii-juegos-deportivos-nacionales-juveniles-venezuela-2026-clasico-absoluto/round-2/xbbHhUZt",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "XXII Juegos Deportivos Nacionales Juveniles Venezuela 2026 | Clásico Femenino",
+   "url": "https://lichess.org/broadcast/xxii-juegos-deportivos-nacionales-juveniles-venezuela-2026-clasico-femenino/4SqUfKhG",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/xxii-juegos-deportivos-nacionales-juveniles-venezuela-2026-clasico-femenino/round-2/m5sKBIDP",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC GPU Competition 1",
+   "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/3zK2lIK5",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 14",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-14/gpO5gkmM",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
