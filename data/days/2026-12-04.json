@@ -1,0 +1,356 @@
+{
+ "date": "2026-12-04",
+ "generatedAt": "2026-12-04T14:11:23.101Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "FIDE World Chess Championship 2026",
+   "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/qfkdt8mn",
+   "tier": 5,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Game 9",
+     "url": "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-9/gBI5kKDi",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "5th International President Cup Uzbekistan 2026 | Open B",
+   "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-b/XNpQAYRq",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-b/round-7/Zm4cjJUY",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "5th International President Cup Uzbekistan 2026 | Open A",
+   "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-a/uevzJWrB",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-open-a/round-7/ZhQ0GM70",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Kazakhstan Chess Cup 2026 — Finals | Women",
+   "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/8EBq3D5o",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-women/round-4/etWLzF0h",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Kazakhstan Chess Cup 2026 — Finals | Open",
+   "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/RK4Hpyz4",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/kazakhstan-chess-cup-2026-finals-open/round-4/6nVLZf1Y",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "5th International President Cup Uzbekistan 2026 | Masters",
+   "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/YWNPDkS6",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/5th-international-president-cup-uzbekistan-2026-masters/round-7/iJS9pszL",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Campionato Italiano 2026 | Under 20",
+   "url": "https://lichess.org/broadcast/campionato-italiano-2026-under-20/fYzNLRfj",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/campionato-italiano-2026-under-20/round-4/z8IQbEOY",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Campionato Italiano 2026 | Femminile",
+   "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/30ymcP9G",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/campionato-italiano-2026-femminile/round-4/jQpCd6D5",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Campionato Italiano 2026 | Assoluto",
+   "url": "https://lichess.org/broadcast/campionato-italiano-2026-assoluto/UBCejtKQ",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Quarti Round 1",
+     "url": "https://lichess.org/broadcast/campionato-italiano-2026-assoluto/quarti-round-1/vLgvxL2B",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 Türkiye Satranç Şampiyonası (Turkish Championship) | Round 1",
+   "url": "https://lichess.org/broadcast/2026-turkiye-satranc-sampiyonas-turkish-championship-round-1/iSldnVU7",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Game 1",
+     "url": "https://lichess.org/broadcast/2026-turkiye-satranc-sampiyonas-turkish-championship-round-1/game-1/4QOOC8mL",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "8th Yerevan Open Tournament",
+   "url": "https://lichess.org/broadcast/8th-yerevan-open-tournament/SAeqyVMB",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/8th-yerevan-open-tournament/round-1/JaitoXrn",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Premier Bet Rwabushenyi Memorial 2026",
+   "url": "https://lichess.org/broadcast/premier-bet-rwabushenyi-memorial-2026/hCpytZnd",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/premier-bet-rwabushenyi-memorial-2026/round-4/qCxU0Fvn",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/premier-bet-rwabushenyi-memorial-2026/round-3/Hwyeyrtq",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "V Copa Campo Mourão de Xadrez - Standard",
+   "url": "https://lichess.org/broadcast/v-copa-campo-mourao-de-xadrez-standard/lILZwtsW",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/v-copa-campo-mourao-de-xadrez-standard/round-3/XpmIG921",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Bangladesh Premier Division Chess League 2026",
+   "url": "https://lichess.org/broadcast/bangladesh-premier-division-chess-league-2026/PdKBSWzm",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/bangladesh-premier-division-chess-league-2026/round-4/oz8rE94s",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "63rd Indian National Chess Championship 2026",
+   "url": "https://lichess.org/broadcast/63rd-indian-national-chess-championship-2026/ctxidTiF",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/63rd-indian-national-chess-championship-2026/round-6/SNOCrr6P",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC GPU Competition 1",
+   "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/3zK2lIK5",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 27",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-27/w5rZLEM8",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "110th Annual Edward Lasker Memorial and Marshall Chess Club Championship",
+   "url": "https://lichess.org/broadcast/110th-annual-edward-lasker-memorial-and-marshall-chess-club-championship/MTBlPaeh",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/110th-annual-edward-lasker-memorial-and-marshall-chess-club-championship/round-1/WA7b7MaW",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Shymkent open 2026 | Open C",
+   "url": "https://lichess.org/broadcast/shymkent-open-2026-open-c/HgashjMU",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/shymkent-open-2026-open-c/round-4/ES79PRBh",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Shymkent open 2026 | Open B",
+   "url": "https://lichess.org/broadcast/shymkent-open-2026-open-b/MzHic0mU",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/shymkent-open-2026-open-b/round-4/6Kl1XFBN",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Shymkent open 2026 | Masters A",
+   "url": "https://lichess.org/broadcast/shymkent-open-2026-masters-a/PEepG9ll",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/shymkent-open-2026-masters-a/round-4/VptLvIL0",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
