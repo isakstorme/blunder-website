@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-08",
+ "generatedAt": "2026-12-08T00:33:47.656Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "XXII Festival Sudamericano de la Juventud",
+   "url": "https://lichess.org/broadcast/xxii-festival-sudamericano-de-la-juventud/WiNHFMAk",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/xxii-festival-sudamericano-de-la-juventud/round-5/2bYcLiRG",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC GPU Competition 1",
+   "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/3zK2lIK5",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/tcec-gpu-competition-1/round-1/Venj6cA4",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Final Argentina de Ajedrez Rápido",
+   "url": "https://lichess.org/broadcast/final-argentina-de-ajedrez-rapido/TLd3PpLH",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/final-argentina-de-ajedrez-rapido/round-5/9W1ZZVmy",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/final-argentina-de-ajedrez-rapido/round-6/LZGqQVFa",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "92o Campeonato Brasileiro Absoluto de Xadrez - Final",
+   "url": "https://lichess.org/broadcast/92o-campeonato-brasileiro-absoluto-de-xadrez-final/FVTQYDEO",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/92o-campeonato-brasileiro-absoluto-de-xadrez-final/round-4/zPKuah00",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
