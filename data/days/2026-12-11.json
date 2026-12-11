@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-11",
+ "generatedAt": "2026-12-11T04:08:05.701Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "10th National Games, Nepal | Classical Men",
+   "url": "https://lichess.org/broadcast/10th-national-games-nepal-classical-men/IUDppGUf",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/10th-national-games-nepal-classical-men/round-7/nj8VyB0E",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "92o Campeonato Brasileiro Absoluto de Xadrez - Final",
+   "url": "https://lichess.org/broadcast/92o-campeonato-brasileiro-absoluto-de-xadrez-final/FVTQYDEO",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/92o-campeonato-brasileiro-absoluto-de-xadrez-final/round-9/LUlELFrr",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
