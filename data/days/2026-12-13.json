@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-13",
+ "generatedAt": "2026-12-13T06:43:47.645Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "Reserve Bank Of India West Zone Sports Meet 2026",
+   "url": "https://lichess.org/broadcast/reserve-bank-of-india-west-zone-sports-meet-2026/NWpRQCbO",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/reserve-bank-of-india-west-zone-sports-meet-2026/round-5/CyKRmS4M",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "1st International Aral Chess | Open-B",
+   "url": "https://lichess.org/broadcast/1st-international-aral-chess-open-b/94FaUl6V",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/1st-international-aral-chess-open-b/round-7/IKIralR9",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "1st International Aral Chess | Open-A",
+   "url": "https://lichess.org/broadcast/1st-international-aral-chess-open-a/4TpVhDCO",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/1st-international-aral-chess-open-a/round-7/N16ogvTo",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 Australian University Chess League",
+   "url": "https://lichess.org/broadcast/2026-australian-university-chess-league/wOcHRtfv",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/2026-australian-university-chess-league/round-5/aT7T82XC",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 US National Grade Championships",
+   "url": "https://lichess.org/broadcast/2026-us-national-grade-championships/hCRNqPBf",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/2026-us-national-grade-championships/round-5/KcCjdyFE",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
