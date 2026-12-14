@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-14",
+ "generatedAt": "2026-12-14T02:38:29.306Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "XI Campeonato Iberoamericano 2026",
+   "url": "https://lichess.org/broadcast/xi-campeonato-iberoamericano-2026/2J9ZWCLb",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/xi-campeonato-iberoamericano-2026/round-2/L5RQ4S7e",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Carla Lopez Pichay International Chess Championship",
+   "url": "https://lichess.org/broadcast/carla-lopez-pichay-international-chess-championship/sTUATZqt",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/carla-lopez-pichay-international-chess-championship/round-3/O4eLiNE2",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
