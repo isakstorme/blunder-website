@@ -1,0 +1,220 @@
+{
+ "date": "2026-12-16",
+ "generatedAt": "2026-12-16T09:57:28.632Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "bonabanco Wroclaw Chess Festival 2026 | Open B",
+   "url": "https://lichess.org/broadcast/bonabanco-wroclaw-chess-festival-2026-open-b/MxDZBZhA",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/bonabanco-wroclaw-chess-festival-2026-open-b/round-3/iMwBlQXz",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "bonabanco Wroclaw Chess Festival 2026 | Open A",
+   "url": "https://lichess.org/broadcast/bonabanco-wroclaw-chess-festival-2026-open-a/LS9bWpHy",
+   "tier": 4,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/bonabanco-wroclaw-chess-festival-2026-open-a/round-3/1wV4riLu",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Държавно Индивидуално Първенство за Мъже",
+   "url": "https://lichess.org/broadcast/-/4L2Tnn2j",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/-/round-3/m6AVQhCI",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "55th Indian National Junior Championship 2026 | Girls",
+   "url": "https://lichess.org/broadcast/55th-indian-national-junior-championship-2026-girls/g2C6YINA",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 8",
+     "url": "https://lichess.org/broadcast/55th-indian-national-junior-championship-2026-girls/round-8/DXUwrjWQ",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "55th Indian National Junior Championship 2026 | Open",
+   "url": "https://lichess.org/broadcast/55th-indian-national-junior-championship-2026-open/b2iR162C",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 8",
+     "url": "https://lichess.org/broadcast/55th-indian-national-junior-championship-2026-open/round-8/WpR4JJcL",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "18th Penang Heritage City International Chess Open 2026 | Challengers",
+   "url": "https://lichess.org/broadcast/18th-penang-heritage-city-international-chess-open-2026-challengers/hHMWEIR3",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/18th-penang-heritage-city-international-chess-open-2026-challengers/round-5/NsDa0cXl",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/18th-penang-heritage-city-international-chess-open-2026-challengers/round-4/qvmnxeqO",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "18th Penang Heritage City International Chess Open 2026 | Open",
+   "url": "https://lichess.org/broadcast/18th-penang-heritage-city-international-chess-open-2026-open/fCfQLNDS",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/18th-penang-heritage-city-international-chess-open-2026-open/round-5/DCVu0Lbq",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    },
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/18th-penang-heritage-city-international-chess-open-2026-open/round-4/jgBMnj7C",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2.Crikvenica open 2026-advent chess festival | Open A",
+   "url": "https://lichess.org/broadcast/2crikvenica-open-2026-advent-chess-festival-open-a/4IhYAgSx",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/2crikvenica-open-2026-advent-chess-festival-open-a/round-9/sjzspwAt",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Carla Lopez Pichay International Chess Championship",
+   "url": "https://lichess.org/broadcast/carla-lopez-pichay-international-chess-championship/sTUATZqt",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 8",
+     "url": "https://lichess.org/broadcast/carla-lopez-pichay-international-chess-championship/round-8/Oi0IjPXy",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "XI Campeonato Iberoamericano 2026",
+   "url": "https://lichess.org/broadcast/xi-campeonato-iberoamericano-2026/2J9ZWCLb",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/xi-campeonato-iberoamericano-2026/round-5/9EXLd3F4",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2.Crikvenica open 2026-advent chess festival | Open B",
+   "url": "https://lichess.org/broadcast/2crikvenica-open-2026-advent-chess-festival-open-b/xPdkdkC2",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/2crikvenica-open-2026-advent-chess-festival-open-b/round-9/G8vGdumR",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
