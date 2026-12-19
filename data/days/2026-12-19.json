@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-19",
+ "generatedAt": "2026-12-19T00:24:58.913Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "Torneo \"Modesto Castellón Castellanos\" in Memoriam 2026 | Open",
+   "url": "https://lichess.org/broadcast/torneo-modesto-castellon-castellanos-in-memoriam-2026-open/jumcMVjQ",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/torneo-modesto-castellon-castellanos-in-memoriam-2026-open/round-1/uNK5qNiV",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Campeonato Estatal Cerrado Yucatán 2026 | Cuartos de final",
+   "url": "https://lichess.org/broadcast/campeonato-estatal-cerrado-yucatan-2026-cuartos-de-final/YCaF7mQv",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Game 2",
+     "url": "https://lichess.org/broadcast/campeonato-estatal-cerrado-yucatan-2026-cuartos-de-final/game-2/rDT1xMGE",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "3er IRT Ocaso Apart Andino",
+   "url": "https://lichess.org/broadcast/3er-irt-ocaso-apart-andino/ESu8qvSF",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/3er-irt-ocaso-apart-andino/round-2/tL6JhvIW",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 North American Junior Championship",
+   "url": "https://lichess.org/broadcast/2026-north-american-junior-championship/dMYFuGpg",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026-north-american-junior-championship/round-1/EdliMnhD",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Charlotte Winter 2026 GM Norm Invitational",
+   "url": "https://lichess.org/broadcast/charlotte-winter-2026-gm-norm-invitational/EdzUoc3I",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/charlotte-winter-2026-gm-norm-invitational/round-1/hFeXJnCk",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Campeonato Nacional Senior FECODAZ 80 años 2026",
+   "url": "https://lichess.org/broadcast/campeonato-nacional-senior-fecodaz-80-anos-2026/tDdqwpex",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/campeonato-nacional-senior-fecodaz-80-anos-2026/round-4/jH0y1N1h",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Cabo Verde - X Campeonato Nacional Individual Absoluto",
+   "url": "https://lichess.org/broadcast/cabo-verde-x-campeonato-nacional-individual-absoluto/ki4KBnze",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/cabo-verde-x-campeonato-nacional-individual-absoluto/round-1/5T3XVPO0",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "4th SCC Standard Tournament",
+   "url": "https://lichess.org/broadcast/4th-scc-standard-tournament/3N6EEwmp",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/4th-scc-standard-tournament/round-1/dao8yOLQ",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-4/G2uWl2dd",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 Marshall Monthly U2400 | December",
+   "url": "https://lichess.org/broadcast/2026-marshall-monthly-u2400-december/PTZdI33x",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026-marshall-monthly-u2400-december/round-1/Y27LXNs5",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
