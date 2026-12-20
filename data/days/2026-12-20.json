@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-20",
+ "generatedAt": "2026-12-20T04:52:35.646Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": true,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "Australasian Masters 2026",
+   "url": "https://lichess.org/broadcast/australasian-masters-2026/dxblaxf6",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/australasian-masters-2026/round-9/AhWSaWXk",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 3
+    }
+   ]
+  },
+  {
+   "name": "4th SCC Standard Tournament",
+   "url": "https://lichess.org/broadcast/4th-scc-standard-tournament/3N6EEwmp",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 5",
+     "url": "https://lichess.org/broadcast/4th-scc-standard-tournament/round-5/sawEkUzC",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 1
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-7/36DXfqiy",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "Torneo \"Modesto Castellón Castellanos\" in Memoriam 2026 | Open",
+   "url": "https://lichess.org/broadcast/torneo-modesto-castellon-castellanos-in-memoriam-2026-open/jumcMVjQ",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 3",
+     "url": "https://lichess.org/broadcast/torneo-modesto-castellon-castellanos-in-memoriam-2026-open/round-3/43PHyFLG",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
