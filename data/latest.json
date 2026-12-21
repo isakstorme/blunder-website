@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "generatedAt": "2026-12-20T23:46:47.461Z",
+ "generatedAt": "2026-12-21T05:27:29.731Z",
  "timeZone": "Europe/Stockholm",
  "timeControl": "classical",
  "complete": true,
@@ -9,7 +9,7 @@
   "quickDepth": 18,
   "deepDepth": 26
  },
- "gamesAnalysed": 1,
+ "gamesAnalysed": 0,
  "rules": {
   "blunderWinningChances": 0.3,
   "maxWorseBefore": -100,
@@ -22,81 +22,6 @@
   ]
  },
  "tournaments": [
-  {
-   "name": "2026 North American Junior Championship",
-   "url": "https://lichess.org/broadcast/2026-north-american-junior-championship/dMYFuGpg",
-   "tier": 4,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/2026-north-american-junior-championship/round-5/hZNfvhl2",
-     "status": "live",
-     "finishedGames": 1,
-     "liveGames": 5
-    }
-   ]
-  },
-  {
-   "name": "2026 Hart House Holidays Open",
-   "url": "https://lichess.org/broadcast/2026-hart-house-holidays-open/9mZDzAP4",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/2026-hart-house-holidays-open/round-5/B1PydYwa",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 2
-    }
-   ]
-  },
-  {
-   "name": "Torneo \"Modesto Castellón Castellanos\" in Memoriam 2026 | Open",
-   "url": "https://lichess.org/broadcast/torneo-modesto-castellon-castellanos-in-memoriam-2026-open/jumcMVjQ",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/torneo-modesto-castellon-castellanos-in-memoriam-2026-open/round-5/APM5w5Gf",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 0
-    }
-   ]
-  },
-  {
-   "name": "Campeonato Estatal Cerrado Yucatán 2026 | Final",
-   "url": "https://lichess.org/broadcast/campeonato-estatal-cerrado-yucatan-2026-final/1rpzQUYk",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Game 2",
-     "url": "https://lichess.org/broadcast/campeonato-estatal-cerrado-yucatan-2026-final/game-2/DaEXr7ZN",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 0
-    }
-   ]
-  },
-  {
-   "name": "2026 Marshall Monthly U2400 | December",
-   "url": "https://lichess.org/broadcast/2026-marshall-monthly-u2400-december/PTZdI33x",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/2026-marshall-monthly-u2400-december/round-5/JjHWiU43",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 1
-    }
-   ]
-  },
   {
    "name": "TCEC Leagues Season 30 | Entrance League",
    "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
@@ -111,134 +36,8 @@
      "liveGames": 0
     }
    ]
-  },
-  {
-   "name": "Torneio Nacional de Mestres 2026",
-   "url": "https://lichess.org/broadcast/torneio-nacional-de-mestres-2026/ty0B7YSq",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/torneio-nacional-de-mestres-2026/round-5/mGJM7ODB",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 0
-    }
-   ]
-  },
-  {
-   "name": "Winter 2026 GM Norm Invitational",
-   "url": "https://lichess.org/broadcast/winter-2026-gm-norm-invitational/EdzUoc3I",
-   "tier": 3,
-   "timeControl": "G/90;+30",
-   "rounds": [
-    {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/winter-2026-gm-norm-invitational/round-5/ElxtqqPj",
-     "status": "live",
-     "finishedGames": 0,
-     "liveGames": 4
-    }
-   ]
   }
  ],
  "blunders": [],
- "games": [
-  {
-   "key": "hZNfvhl2/aPwyNUQG",
-   "white": "Yang, Maxwell",
-   "black": "Colville, Julian",
-   "wTitle": "CM",
-   "bTitle": "IM",
-   "wElo": "2074",
-   "bElo": "2382",
-   "result": "0-1",
-   "tour": "2026 North American Junior Championship",
-   "round": "Round 5",
-   "roundId": "hZNfvhl2",
-   "url": "https://lichess.org/broadcast/2026-north-american-junior-championship/round-5/hZNfvhl2/aPwyNUQG",
-   "moves": "d4 d5 c4 e6 Nc3 c6 Nf3 dxc4 a4 Bb4 e3 b5 Bd2 a5 axb5 Bxc3 Bxc3 cxb5 b3 Bb7 bxc4 b4 Bb2 Nf6 Bd3 O-O O-O Be4 Bxe4 Nxe4 Nd2 Nxd2 Qxd2 Qb6 Qc2 a4 Rfb1 Qa5 Kf1 Nc6 c5 Rfb8 Qc4 a3 Bc1 Qa4 Ke1 Na5 Qa2 Qc6 Bxa3 bxa3 Qxa3 Rxb1+ Rxb1 h6 Ra1 Qb5 Qa4 Qb2 Ra2 Qb1+ Ke2 Ra7 Qc2 Qb5+ Kf3 Qb7+ Qe4 Qb3 Ra1 Nc4 Rxa7 Nd2+ Kf4 g5+",
-   "evals": [
-    26,
-    15,
-    27,
-    22,
-    17,
-    22,
-    26,
-    19,
-    29,
-    22,
-    31,
-    23,
-    34,
-    27,
-    33,
-    37,
-    37,
-    38,
-    39,
-    31,
-    34,
-    43,
-    19,
-    32,
-    37,
-    38,
-    43,
-    30,
-    31,
-    24,
-    30,
-    -35,
-    -26,
-    -32,
-    -12,
-    -157,
-    -140,
-    -153,
-    -121,
-    -265,
-    -264,
-    -336,
-    -366,
-    -402,
-    -450,
-    -526,
-    -517,
-    -440,
-    -434,
-    -422,
-    -414,
-    -409,
-    -423,
-    -374,
-    -316,
-    -334,
-    -318,
-    -569,
-    -292,
-    -293,
-    -266,
-    -324,
-    -307,
-    -304,
-    -305,
-    -296,
-    -262,
-    -325,
-    -314,
-    -503,
-    -452,
-    -896,
-    -893,
-    -1160,
-    -1106,
-    -99990,
-    -99991
-   ],
-   "blunderPly": null
-  }
- ]
+ "games": []
 }
