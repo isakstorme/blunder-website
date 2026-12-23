@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-23",
+ "generatedAt": "2026-12-23T06:06:35.039Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": true,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "Athens of the East 6th International Grandmaster Open Tournament 2026 | Cat-B",
+   "url": "https://lichess.org/broadcast/athens-of-the-east-6th-international-grandmaster-open-tournament-2026-cat-b/hTrrEsiA",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/athens-of-the-east-6th-international-grandmaster-open-tournament-2026-cat-b/round-4/GnGAktFL",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 16",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-16/fgqKIvAs",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
