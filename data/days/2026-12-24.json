@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-24",
+ "generatedAt": "2026-12-24T00:22:20.388Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": true,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 18",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-18/cRXZiUQz",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
