@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "generatedAt": "2026-12-25T17:23:42.307Z",
+ "generatedAt": "2026-12-25T23:57:28.477Z",
  "timeZone": "Europe/Stockholm",
  "timeControl": "classical",
  "complete": true,
@@ -63,21 +63,6 @@
      "url": "https://lichess.org/broadcast/hong-kong-international-open-2026-open/round-4/yjF2fkMF",
      "status": "finished",
      "finishedGames": 18,
-     "liveGames": 0
-    }
-   ]
-  },
-  {
-   "name": "TCEC Leagues Season 30 | Entrance League",
-   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
-   "tier": 3,
-   "timeControl": "standard",
-   "rounds": [
-    {
-     "name": "Round 23",
-     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-23/zxLr4Tgg",
-     "status": "live",
-     "finishedGames": 0,
      "liveGames": 0
     }
    ]
@@ -340,6 +325,43 @@
      "url": "https://lichess.org/broadcast/8th-hetauda-cup-2nd-international-open-chess-tournament-2026/round-1/Wnw5fBv4",
      "status": "finished",
      "finishedGames": 1,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "Bangladesh 1st Division Chess League 2026",
+   "url": "https://lichess.org/broadcast/bangladesh-1st-division-chess-league-2026/WIB2hwTg",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/bangladesh-1st-division-chess-league-2026/round-9/BjPCD4UI",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 22",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-22/jjxQHXaK",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0
+    },
+    {
+     "name": "Round 23",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-23/zxLr4Tgg",
+     "status": "finished",
+     "finishedGames": 0,
      "liveGames": 0
     }
    ]
