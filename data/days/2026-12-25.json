@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-25",
+ "generatedAt": "2026-12-25T00:10:25.536Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": true,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 21",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-21/958SzDLH",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "2026年全国国际象棋棋协大师赛总决赛 女子一级",
+   "url": "https://lichess.org/broadcast/2026/XSsEyst5",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026/round-1/bP7ZN0fa",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "2026年全国国际象棋棋协大师赛总决赛 男一B",
+   "url": "https://lichess.org/broadcast/2026-b/V2OvRBXq",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026-b/round-1/vTu9jYj8",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "2026年全国国际象棋棋协大师赛总决赛 男一A",
+   "url": "https://lichess.org/broadcast/2026-a/uYA0oSBS",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026-a/round-1/FyFxzwgr",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "2026年全国国际象棋棋协大师赛总决赛 女候补",
+   "url": "https://lichess.org/broadcast/2026/MxGICpJd",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026/round-1/BPumIMQv",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "2026年全国国际象棋棋协大师赛总决赛 男候补",
+   "url": "https://lichess.org/broadcast/2026/pl3MmRLo",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026/round-1/S7UomJp6",
+     "status": "started",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}

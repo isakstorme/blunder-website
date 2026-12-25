@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "generatedAt": "2026-12-24T17:34:50.977Z",
+ "generatedAt": "2026-12-25T00:10:14.938Z",
  "timeZone": "Europe/Stockholm",
  "timeControl": "classical",
  "complete": true,
@@ -104,15 +104,15 @@
    ]
   },
   {
-   "name": "TCEC Leagues Season 30 | Entrance League",
-   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
-   "tier": 3,
+   "name": "Chessfestival Groningen 2026 | Open B",
+   "url": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-b/59sT3KIZ",
+   "tier": 4,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 20",
-     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-20/zmWUeaH5",
-     "status": "live",
+     "name": "Round 9",
+     "url": "https://lichess.org/broadcast/chessfestival-groningen-2026-open-b/round-9/evov34P6",
+     "status": "finished",
      "finishedGames": 0,
      "liveGames": 0
     }
@@ -208,6 +208,28 @@
     {
      "name": "Round 8",
      "url": "https://lichess.org/broadcast/bangladesh-1st-division-chess-league-2026/round-8/Iz6iYhDi",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 19",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-19/RSB64RcK",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0
+    },
+    {
+     "name": "Round 20",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-20/zmWUeaH5",
      "status": "finished",
      "finishedGames": 0,
      "liveGames": 0
