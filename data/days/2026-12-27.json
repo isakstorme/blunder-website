@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-27",
+ "generatedAt": "2026-12-27T00:07:09.644Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": true,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "Torneio Internacional de Pombal 2026",
+   "url": "https://lichess.org/broadcast/torneio-internacional-de-pombal-2026/G3jvSJyc",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/torneio-internacional-de-pombal-2026/round-1/na0kdsRt",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "Princeton Holiday Classic",
+   "url": "https://lichess.org/broadcast/princeton-holiday-classic/m2BDMVPD",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/princeton-holiday-classic/round-2/EGj6W3GJ",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 26",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-26/RJp4PWGa",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
