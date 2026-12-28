@@ -1,0 +1,92 @@
+{
+ "date": "2026-12-28",
+ "generatedAt": "2026-12-28T00:33:21.516Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "2026 SACA December Classical",
+   "url": "https://lichess.org/broadcast/2026-saca-december-classical/2S9IyyUj",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 1",
+     "url": "https://lichess.org/broadcast/2026-saca-december-classical/round-1/ZLRUSt0Z",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "Princeton Holiday Classic",
+   "url": "https://lichess.org/broadcast/princeton-holiday-classic/m2BDMVPD",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 4",
+     "url": "https://lichess.org/broadcast/princeton-holiday-classic/round-4/QEOmMWQt",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 Canterbury Summer Swiss",
+   "url": "https://lichess.org/broadcast/2026-canterbury-summer-swiss/FZ2Ebn8l",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/2026-canterbury-summer-swiss/round-2/FwxlR8ty",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | Entrance League",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/SjQP6CN9",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 29",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-entrance-league/round-29/HdusEDYP",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
