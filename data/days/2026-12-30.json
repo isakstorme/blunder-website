@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-30T02:04:41.762Z",
+ "timeZone": "Europe/Stockholm",
+ "timeControl": "classical",
+ "complete": false,
+ "engine": {
+  "name": "Stockfish 19",
+  "quickDepth": 18,
+  "deepDepth": 26
+ },
+ "gamesAnalysed": 0,
+ "rules": {
+  "blunderWinningChances": 0.3,
+  "maxWorseBefore": -100,
+  "stillWinning": 100,
+  "titles": [
+   "GM",
+   "IM",
+   "WGM",
+   "WIM"
+  ]
+ },
+ "tournaments": [
+  {
+   "name": "36th Annual North American Open",
+   "url": "https://lichess.org/broadcast/36th-annual-north-american-open/Fb3TsTpx",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 8",
+     "url": "https://lichess.org/broadcast/36th-annual-north-american-open/round-8/hm599CzS",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "2026 Canterbury Summer Swiss",
+   "url": "https://lichess.org/broadcast/2026-canterbury-summer-swiss/FZ2Ebn8l",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/2026-canterbury-summer-swiss/round-6/j1mOLKQb",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  },
+  {
+   "name": "TCEC Leagues Season 30 | League 2",
+   "url": "https://lichess.org/broadcast/tcec-leagues-season-30-league-2/q2tb6nn7",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 2",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-league-2/round-2/V6KU9VR8",
+     "status": "live",
+     "finishedGames": 0,
+     "liveGames": 0,
+     "pending": true
+    }
+   ]
+  }
+ ],
+ "blunders": [],
+ "games": []
+}
