@@ -1,15 +1,15 @@
 {
  "date": "2026-12-31",
- "generatedAt": "2026-12-31T00:31:06.910Z",
+ "generatedAt": "2026-12-31T06:17:30.471Z",
  "timeZone": "Europe/Stockholm",
  "timeControl": "classical",
- "complete": false,
+ "complete": true,
  "engine": {
   "name": "Stockfish 19",
   "quickDepth": 18,
   "deepDepth": 26
  },
- "gamesAnalysed": 0,
+ "gamesAnalysed": 1,
  "rules": {
   "blunderWinningChances": 0.3,
   "maxWorseBefore": -100,
@@ -23,22 +23,140 @@
  },
  "tournaments": [
   {
+   "name": "Athens of the East 6th International Grandmaster Open Tournament 2026 | Cat-A",
+   "url": "https://lichess.org/broadcast/athens-of-the-east-6th-international-grandmaster-open-tournament-2026-cat-a/kUGqjb6M",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 10",
+     "url": "https://lichess.org/broadcast/athens-of-the-east-6th-international-grandmaster-open-tournament-2026-cat-a/round-10/PWxwnJJU",
+     "status": "live",
+     "finishedGames": 1,
+     "liveGames": 19
+    }
+   ]
+  },
+  {
    "name": "TCEC Leagues Season 30 | League 2",
    "url": "https://lichess.org/broadcast/tcec-leagues-season-30-league-2/q2tb6nn7",
    "tier": 3,
    "timeControl": "standard",
    "rounds": [
     {
-     "name": "Round 5",
-     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-league-2/round-5/FfHILb0W",
+     "name": "Round 6",
+     "url": "https://lichess.org/broadcast/tcec-leagues-season-30-league-2/round-6/qdm2o4lk",
      "status": "live",
      "finishedGames": 0,
-     "liveGames": 0,
-     "pending": true
+     "liveGames": 0
+    }
+   ]
+  },
+  {
+   "name": "Athens of the East 6th International Grandmaster Open Tournament 2026 | Cat-E",
+   "url": "https://lichess.org/broadcast/athens-of-the-east-6th-international-grandmaster-open-tournament-2026-cat-e/52yBeZB2",
+   "tier": 3,
+   "timeControl": "standard",
+   "rounds": [
+    {
+     "name": "Round 7",
+     "url": "https://lichess.org/broadcast/athens-of-the-east-6th-international-grandmaster-open-tournament-2026-cat-e/round-7/7xkrhh3Q",
+     "status": "finished",
+     "finishedGames": 0,
+     "liveGames": 0
     }
    ]
   }
  ],
  "blunders": [],
- "games": []
+ "games": [
+  {
+   "key": "PWxwnJJU/AwQxFtqO",
+   "white": "Felix, Raphael",
+   "black": "Rakhmatullaev, Almas",
+   "wTitle": "FM",
+   "bTitle": "IM",
+   "wElo": "2326",
+   "bElo": "2418",
+   "result": "1/2-1/2",
+   "tour": "Athens of the East 6th International Grandmaster Open Tournament 2026 | Cat-A",
+   "round": "Round 10",
+   "roundId": "PWxwnJJU",
+   "url": "https://lichess.org/broadcast/athens-of-the-east-6th-international-grandmaster-open-tournament-2026-cat-a/round-10/PWxwnJJU/AwQxFtqO",
+   "moves": "e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 c4 Nf6 Nc3 Bb4 Qd3 d6 Nc2 Bxc3+ Qxc3 O-O Bd3 d5 exd5 exd5 O-O Nc6 Bg5 dxc4 Bxf6 Qxf6 Qxf6 gxf6 Bxc4 Be6 Ne3 Rfd8 Rfd1 Nd4 Bd5 Bxd5 Rxd4 Be6 Rb4 b5 a4 bxa4 Raxa4 Rac8 h3 Rd2 Rf4 Rc6 Rab4 Kg7 Kh2 Rc5 Ra4 a5 b4 axb4 Raxb4 Re5 Rb6 h5 Rbb4 Kg6 Rbd4 Ra2 Rf3 f5 Rff4",
+   "evals": [
+    32,
+    18,
+    32,
+    20,
+    28,
+    40,
+    29,
+    40,
+    42,
+    21,
+    38,
+    25,
+    30,
+    24,
+    40,
+    32,
+    45,
+    45,
+    48,
+    13,
+    19,
+    16,
+    18,
+    18,
+    68,
+    0,
+    4,
+    -3,
+    0,
+    0,
+    0,
+    0,
+    -3,
+    -1,
+    5,
+    7,
+    7,
+    0,
+    2,
+    3,
+    7,
+    2,
+    8,
+    6,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    3,
+    4,
+    6,
+    0,
+    0,
+    14,
+    10,
+    3,
+    1,
+    5,
+    0,
+    0,
+    0
+   ],
+   "blunderPly": null
+  }
+ ]
 }
